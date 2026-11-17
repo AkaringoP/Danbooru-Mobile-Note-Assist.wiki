@@ -1,0 +1,116 @@
+Everything on this page happens in Edit mode (✏️). See [The Interface](The-Interface) for how to turn it on.
+
+## Creating a note
+
+| Input | Result |
+|---|---|
+| **Tap on the image** (touch or mouse) | Drops a default-sized box at the tap point, kept inside the image. Its popover opens with the text field focused. |
+| **Click and drag on the image** (mouse only) | Draws a box of any size. A dashed yellow outline previews it while you drag. |
+| **Tap an existing box** | Selects it and opens its popover. |
+
+The default box is 10% of the image's shorter side, between 30 and 150 px on screen. To mark something small, such as a single glyph, pinch-zoom in first: the minimum size is measured on screen, so a zoomed-in view lets the box cover a much smaller part of the image.
+
+While a popover is open, tapping empty image space closes it instead of creating another box. Tap again to create the next one.
+
+## The note popover
+
+<img width="648" height="622" alt="The note popover" src="https://github.com/user-attachments/assets/ea03e8d4-ca79-4c8a-8309-688f1d25d640" />
+
+| Control | What it does |
+|---|---|
+| **Text field** | Type or edit the note. |
+| **👁 Preview** (header) | Shows the note the way Danbooru will render it, markup included. The text goes through Danbooru's own sanitizer, so this is what readers will see. Tap **✎ Edit** to go back. Links in the preview can't be tapped. |
+| **Length** (header, e.g. `54 / 5000`) | The note's length as Danbooru counts it. See [The 5000-character limit](#the-5000-character-limit). |
+| **view help** (header) | Opens Danbooru's help page on notes in a new tab. |
+| **Touch zones** (side, dashed box with an eye) | Hold to show the box's invisible corner zones. Useful on small boxes. |
+| **↶ Undo** (side) | Steps back through this note's history: commits, moves, resizes, a delete, and style changes one at a time. Every box has its own history. |
+| **Aa** (side) | Opens the [style panel](#style-markup-the-aa-panel). Enabled while text is selected. |
+| **Commit** | Saves the text and position as this note's local checkpoint and closes the popover. The box stays green. **Nothing is sent** until ✓ Confirm. |
+| **Cancel** | Discards uncommitted changes. A brand-new box that was never committed is removed. A committed or existing note goes back to its last checkpoint. |
+| **Delete** | A brand-new box is removed at once. A committed or existing note turns red and dashed. It is only deleted on the server at ✓ Confirm, so ↶ can bring it back until then. |
+| **History** | Opens the note's version history on Danbooru in a new tab. Disabled for notes that aren't on the server yet. |
+
+The translation tags are not in this popover. You set them once per ✓ Confirm. See [Confirm and Sending](Confirm-and-Sending).
+
+### Switching to another box
+
+You don't have to tap Commit before moving on. Tapping another box closes the current popover:
+
+- A **new box with text** is committed for you, exactly as if you had tapped Commit. ↶ can still undo it.
+- A **new box left empty** is removed.
+- **Edits to an existing note** stay on the box (green) and wait for ✓ Confirm.
+
+The exception is a note over the length limit, described next.
+
+## The 5000-character limit
+
+Danbooru refuses any note longer than 5000 characters. It does not shorten it; the whole note is rejected.
+
+- **Markup counts.** The limit applies to the text as stored, so `<b>`, `<span style="…">` and other tags are included.
+- **The counter matches the server.** A line break counts as 2 and an emoji as 1, the way Danbooru counts them.
+
+While a note is over the limit:
+
+- The counter turns **red**.
+- **Commit is disabled**, and so is `Ctrl/Cmd + Enter`.
+- **You can't switch to another box.** A message asks you to shorten the note first.
+
+To continue, do one of these:
+
+- **Shorten the text** and tap Commit. Typing is never blocked, so you can paste a long text and trim it.
+- **Cancel.** A new box is removed. An existing note goes back to its last committed text.
+- **Delete** the note.
+
+## Style markup (the Aa panel)
+
+<img width="456" height="601" alt="The style panel" src="https://github.com/user-attachments/assets/bdfe998c-a04d-421f-b86f-1af4ef7cb062" />
+
+Select text in the text field, then tap **Aa**. Each button changes only the selected text and keeps it selected, so you can stack styles by tapping in sequence. A style that is already applied lights up its button; tapping it again removes that one style and leaves the others.
+
+| Group | Buttons | Result |
+|---|---|---|
+| **Weight and decoration** | B / I / U / S | `<b>` / `<i>` / `<u>` / `<s>` |
+| **Position** | sub / sup | `<sub>` / `<sup>` |
+| **Semantic** | tn / code | `<tn>` (translator's note) / `<code>` |
+| **Link** | a | Asks for a URL. A pasted Danbooru URL becomes a relative link. |
+| **Ruby** | ruby | Asks for a reading and wraps the text as `<ruby>base<rt>reading</rt></ruby>`. |
+| **Color** | Text / Strk / BG | 14 swatches plus a HEX field. Stroke has an Advanced section for thickness (1 to 3 px) and sides. |
+| **Size** | dropdown | −2 / −1 / Default / +1 / +2 / +3 (70% / 85% / normal / 125% / 150% / 200%). |
+| **Font** | dropdown | Danbooru's 12 note fonts, each shown in its own typeface. |
+
+The transparent swatch (Strk and BG) clears that property. For Text, black does the same, because black is already the default.
+
+Each style change is one step for ↶. Plain typing uses the browser's own undo, so ↶ isn't filled with single keystrokes.
+
+On screens narrower than about 600 px the style panel opens below the note popover; on wider screens it opens beside it.
+
+## Moving and resizing
+
+Each selected box has four invisible corner zones with generous touch padding:
+
+<img width="598" height="473" alt="Corner touch zones" src="https://github.com/user-attachments/assets/d737e8ff-fb29-4e2c-8d1d-afcaf4a61bbc" />
+
+- **↖ and ↘** (top-left, bottom-right) resize the box.
+- **✥** (top-right, bottom-left) move it.
+- **The box itself** can also be dragged to move it.
+
+The box always stays inside the image.
+
+**On a touch screen or with a pen, tap a box to select it, then drag.** A swipe that starts on a box you haven't selected scrolls the page and leaves the box where it is. This keeps a scroll through a post full of notes from moving someone's note by accident. With a mouse, press-and-drag works on any box in one motion.
+
+Each move or resize is one step for ↶, so a slip can be undone without losing the text. If the browser or system interrupts a drag (a notification, a back gesture), the box returns to where the drag started.
+
+When boxes overlap, the smaller one is on top, and the selected one is above all others.
+
+## Box colors
+
+<img width="1080" height="758" alt="Box colors" src="https://github.com/user-attachments/assets/d91334a6-0529-4d2e-8070-9db21b66521e" />
+
+| Color | Meaning |
+|---|---|
+| **Blue** | On the server, no local changes. |
+| **Green** | Has local changes (text or position) that are not sent yet. |
+| **Red, dashed** | Marked for deletion. ↶ restores it until ✓ Confirm. |
+| **Orange** | Selected. Its popover is open. |
+
+If more than one applies, the order is selected, then deleted, then changed. One exception: a deleted box you select stays red and dashed, so you can see what ↶ would restore.

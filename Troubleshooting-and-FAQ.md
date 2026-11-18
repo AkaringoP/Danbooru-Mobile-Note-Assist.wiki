@@ -49,6 +49,15 @@ Yes. Danbooru stores the note with its markup, so tags such as `<b>` and `<span 
 **Why can't I select another box?**
 The current note is over 5000 characters. Shorten it and Commit, or Cancel, or Delete it. Until then the script keeps it selected so the long text can't be sent by accident.
 
+**I tapped next to a box and it got selected instead of a new box being made.**
+A tap within 24 px of a box selects it, because small boxes are hard to hit. Tap the **+** in the dashed outline to create the new box there, or zoom in so the spot is farther from the box on screen. See [Taps near a box](Working-with-Notes#taps-near-a-box).
+
+**A list of notes popped up when I tapped.**
+Your tap was about equally close to two or more boxes, so the script asks instead of guessing. Tap a row to see its box, tap it again to edit, or pick **+ New note here**. A tap outside the list closes it.
+
+**A small box suddenly got bigger when I touched its corner.**
+A resize can't go below 48 px on screen, so a box that looks smaller than that jumps to 48 px. Undo it with ↶, zoom in until the box is at least 48 px on screen, and resize there. See [The smallest size](Working-with-Notes#the-smallest-size).
+
 **Swiping on a note scrolls the page instead of moving the note.**
 That is intended on touch and pen. Tap the box to select it, then drag.
 

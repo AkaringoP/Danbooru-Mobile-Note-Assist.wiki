@@ -28,7 +28,9 @@ With a mouse, pressing on any box selects and drags it in one motion. On touch a
 ## On a phone
 
 - **Pinch-zoom freely.** The popover, arc menu, floating button and messages keep the same size on screen at any zoom level. Zoom in on a bubble before tapping and the box lands precisely.
-- **Zoom in for small boxes.** The smallest box you can make is measured on screen, so zooming in lets a box cover a smaller part of the image.
+- **Zoom in for small boxes.** A new box and the smallest resize (48 px) are measured on screen, so zooming in lets a box cover a smaller part of the image.
+- **Resize small boxes while zoomed in.** Touching the resize handle of a box that looks smaller than 48 px makes it jump to 48 px. Zoom in first; if it jumped, ↶ undoes it. See [The smallest size](Working-with-Notes#the-smallest-size).
+- **A slightly missed tap selects the box.** Tapping within 24 px of a box selects it; the dashed **+** next to it is there if you meant a new box. If two boxes are about equally close, a list asks which one. See [Taps near a box](Working-with-Notes#taps-near-a-box).
 - **Hold the touch-zone button** (dashed box with an eye) when a box is small. The corner zones reach about 30 px past the visible edge and are invisible until you hold it.
 - **Select, then drag.** A swipe over notes you haven't selected scrolls the page.
 - **Tap another box to move on.** You don't need Commit between boxes. See [Switching to another box](Working-with-Notes#switching-to-another-box).

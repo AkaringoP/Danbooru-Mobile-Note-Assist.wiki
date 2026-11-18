@@ -4,17 +4,35 @@ Everything on this page happens in Edit mode (✏️). See [The Interface](The-I
 
 | Input | Result |
 |---|---|
-| **Tap on the image** (touch or mouse) | Drops a default-sized box at the tap point, kept inside the image. Its popover opens with the text field focused. |
+| **Tap on the image** away from other boxes (touch or mouse) | Drops a default-sized box at the tap point, kept inside the image. Its popover opens with the text field focused. |
+| **Tap close to a box** (touch) | Selects that box instead. See [Taps near a box](#taps-near-a-box). |
 | **Click and drag on the image** (mouse only) | Draws a box of any size. A dashed yellow outline previews it while you drag. |
 | **Tap an existing box** | Selects it and opens its popover. |
 
-The default box is 10% of the image's shorter side, between 30 and 150 px on screen. To mark something small, such as a single glyph, pinch-zoom in first: the minimum size is measured on screen, so a zoomed-in view lets the box cover a much smaller part of the image.
+The default box is 10% of the image's shorter side, between 48 and 150 px **on screen**, whatever the zoom level. Zoomed in, it covers less of the image, so to mark something small, such as a single glyph, pinch-zoom in first. 48 px is also the smallest size a resize allows, so a new box never jumps in size the first time you touch a resize handle.
 
 While a popover is open, tapping empty image space closes it instead of creating another box. Tap again to create the next one.
 
+### Taps near a box
+
+Small boxes are hard to hit with a finger: a vertical speech bubble can be only about 10 px wide on a phone. So a touch tap that lands **within 24 px of a box** (on screen) doesn't create a new box:
+
+- **One box is clearly the nearest:** it is selected and its popover opens. A **dashed outline with a +** marks where a new box would have gone. If you did mean a new box, tap the **+** and it is created there. The outline goes away as soon as you Commit, Cancel or select something else.
+- **Two or more boxes are about equally close** (their distances from the tap differ by 8 px or less): nothing is selected. A list of the nearby notes opens, nearest first, each with its text, and the dashed outline shows where a new box would go.
+  - Tap a row once: its box is outlined in yellow, so you can see which note it is.
+  - Tap the same row again: that note opens for editing.
+  - **+ New note here** (or the **+** on the outline) creates the new box.
+  - A tap outside the list, or Esc, closes it without doing anything.
+
+The 24 px and 8 px are measured on screen, so the further you zoom in, the less often a tap counts as near a box or ambiguous. On a post packed with tiny notes, zoom in until the box you want is clearly apart from its neighbors.
+
+The dashed outline never blocks other boxes: if it covers a neighbor, tapping the neighbor still selects it. Only the **+** in its middle creates.
+
+With a mouse, a click on empty image space always creates a box as before.
+
 ## The note popover
 
-<img width="648" height="622" alt="The note popover" src="https://github.com/user-attachments/assets/ea03e8d4-ca79-4c8a-8309-688f1d25d640" />
+<img width="648" height="757" alt="1000024994" src="https://github.com/user-attachments/assets/0cb59609-36d2-4274-806d-73a2863608f0" />
 
 | Control | What it does |
 |---|---|
@@ -94,6 +112,8 @@ Each selected box has four invisible corner zones with generous touch padding:
 - **✥** (top-right, bottom-left) move it.
 - **The box itself** can also be dragged to move it.
 
+Each corner zone is 32 × 32 px on screen at any zoom. On a very small box (under about 16 px on screen) the top and bottom zones overlap; where they do, the bottom zone wins. Hold the touch-zone button in the popover to see the zones.
+
 The box always stays inside the image.
 
 **On a touch screen or with a pen, tap a box to select it, then drag.** A swipe that starts on a box you haven't selected scrolls the page and leaves the box where it is. This keeps a scroll through a post full of notes from moving someone's note by accident. With a mouse, press-and-drag works on any box in one motion.
@@ -102,9 +122,15 @@ Each move or resize is one step for ↶, so a slip can be undone without losing 
 
 When boxes overlap, the smaller one is on top, and the selected one is above all others.
 
+### The smallest size
+
+A resize can't make a box smaller than **48 px on screen**. This keeps the four corner zones from piling up on top of each other. The limit is measured on screen, so at 4× zoom a box can be resized down to a quarter of that part of the image.
+
+A box can still be smaller than 48 px when you look at it: one you shrank while zoomed in and then zoomed out of, or a small note someone else made. Selecting and moving such a box works normally, but **touching a resize handle while zoomed out makes it jump to 48 px**. To fine-tune a small box, zoom in until it is at least 48 px on screen first. If it did jump, ↶ puts it back.
+
 ## Box colors
 
-<img width="1080" height="758" alt="Box colors" src="https://github.com/user-attachments/assets/d91334a6-0529-4d2e-8070-9db21b66521e" />
+<img width="646" height="562" alt="1000025005" src="https://github.com/user-attachments/assets/eeba2409-6631-4f56-a5a4-70760d5221c0" />
 
 | Color | Meaning |
 |---|---|

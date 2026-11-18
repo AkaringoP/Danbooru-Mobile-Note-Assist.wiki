@@ -31,7 +31,7 @@ The menu opens on every single tap without waiting, and a quick second tap cance
 
 Tap the floating button once to open a two-item arc:
 
-<img width="392" height="383" alt="The arc menu" src="https://github.com/user-attachments/assets/35170024-f938-4db1-99c6-8331f50e304b" />
+<img width="675" height="364" alt="1000025002" src="https://github.com/user-attachments/assets/b5b636bd-d0f6-4477-adc9-03ece2babc57" />
 
 - **✏️ Edit** toggles Edit mode, the same as double-tapping the floating button.
 - **✓ Confirm** sends your local changes to the server. See [Confirm and Sending](Confirm-and-Sending). It glows orange while there is something to send.

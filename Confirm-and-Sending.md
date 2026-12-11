@@ -5,7 +5,7 @@ Nothing you do in Edit mode reaches Danbooru until you confirm. This page covers
 ## Steps
 
 1. Tap the floating button, then **✓ Confirm**. (On a keyboard: `Shift + Enter`.)
-2. The **Confirm popover** opens. Its first line is the **send summary**, for example `New 3 · Edited 2 · Moved 1 · Deleted 4`, with deletions in red. Check it: a box you moved by accident or a deletion you didn't intend shows up here before anything is sent.
+2. The **Confirm popover** opens. Its first line is the **send summary**, for example `New 3 · Edited 2 · Moved 1 · Deleted 4`. Each kind has its own color: **New** green, **Edited** amber, **Moved** blue, and **Deleted** red and bold. The counts are white. Check it: a box you moved by accident or a deletion you didn't intend shows up here before anything is sent.
 3. Set the [translation tags](#translation-tags) if they are shown.
 4. Tap **Submit**. **Cancel** sends nothing and leaves you in Edit mode.
 

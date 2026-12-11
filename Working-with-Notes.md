@@ -42,7 +42,7 @@ With a mouse, a click on empty image space always creates a box as before.
 | **view help** (header) | Opens Danbooru's help page on notes in a new tab. |
 | **Touch zones** (side, dashed box with an eye) | Hold to show the box's invisible corner zones. Useful on small boxes. |
 | **↶ Undo** (side) | Steps back through this note's history: commits, moves, resizes, a delete, and style changes one at a time. Every box has its own history. |
-| **Aa** (side) | Opens the [style panel](#style-markup-the-aa-panel). Enabled while text is selected. |
+| **Aa** (side) | Opens the [style panel](#style-markup-the-aa-panel). Off with nothing selected, dimmed for a selection that can't be styled. See [What you can select](#what-you-can-select). |
 | **Commit** | Saves the text and position as this note's local checkpoint and closes the popover. The box stays green. **Nothing is sent** until ✓ Confirm. |
 | **Cancel** | Discards uncommitted changes. A brand-new box that was never committed is removed. A committed or existing note goes back to its last checkpoint. |
 | **Delete** | A brand-new box is removed at once. A committed or existing note turns red and dashed. It is only deleted on the server at ✓ Confirm, so ↶ can bring it back until then. |
@@ -102,6 +102,24 @@ Each style change is one step for ↶. Plain typing uses the browser's own undo,
 
 On screens narrower than about 600 px the style panel opens below the note popover; on wider screens it opens beside it.
 
+### What you can select
+
+A note is stored as HTML, so the text field shows tags such as `<b>` and `<span style="…">` next to the text itself. A style button wraps the selection in a new tag, and that only works if the selection is text:
+
+- **Text between the tags** can be styled.
+- **Text together with whole tag pairs** can be styled too, for example a line that already contains `<b>bold</b>`.
+- **A selection that starts or ends inside a tag**, such as the middle of `<span style="…">`, can't. Neither can one that takes only half of a pair, such as `bold</b> and more`, or one that covers nothing but tags.
+
+For a selection that can't be styled, **Aa is dimmed** and the style panel closes if it was open. Danbooru's own editor doesn't check this; wrapping such a selection would leave broken markup in the note.
+
+**Hold the dimmed Aa to see where the text is.** While you press it, the parts of the text field that are note text are tinted and the tags are left plain. The tint fades out when you let go. A short tap shows it for a moment.
+
+Tags are read the way Danbooru reads them:
+
+- A `>` inside a quoted attribute value, as in `href="/posts?tags=score:>10"`, does not end the tag.
+- Elements that need no closing tag (`<li>`, `<p>`, `<rt>`) count as whole.
+- A tag that is never finished, such as a `<b` at the end, takes everything after it with it: none of that is text until the tag is closed.
+
 ## Moving and resizing
 
 Each selected box has four invisible corner zones with generous touch padding:
@@ -114,7 +132,7 @@ Each selected box has four invisible corner zones with generous touch padding:
 
 Each corner zone is 32 × 32 px on screen at any zoom. On a very small box (under about 16 px on screen) the top and bottom zones overlap; where they do, the bottom zone wins. Hold the touch-zone button in the popover to see the zones.
 
-The box always stays inside the image.
+The box always stays inside the image. A resize handle stops at the image edge: pulling it further does nothing, and the rest of the box stays where it is.
 
 **On a touch screen or with a pen, tap a box to select it, then drag.** A swipe that starts on a box you haven't selected scrolls the page and leaves the box where it is. This keeps a scroll through a post full of notes from moving someone's note by accident. With a mouse, press-and-drag works on any box in one motion.
 
@@ -127,6 +145,8 @@ When boxes overlap, the smaller one is on top, and the selected one is above all
 A resize can't make a box smaller than **48 px on screen**. This keeps the four corner zones from piling up on top of each other. The limit is measured on screen, so at 4× zoom a box can be resized down to a quarter of that part of the image.
 
 A box can still be smaller than 48 px when you look at it: one you shrank while zoomed in and then zoomed out of, or a small note someone else made. Selecting and moving such a box works normally, but **touching a resize handle while zoomed out makes it jump to 48 px**. To fine-tune a small box, zoom in until it is at least 48 px on screen first. If it did jump, ↶ puts it back.
+
+The image edge comes first. A small box next to an edge grows only as far as the edge, even if that leaves it under 48 px, and one that already touches the edge on that side keeps its size.
 
 ## Box colors
 

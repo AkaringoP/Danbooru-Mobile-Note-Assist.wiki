@@ -58,6 +58,12 @@ Your tap was about equally close to two or more boxes, so the script asks instea
 **A small box suddenly got bigger when I touched its corner.**
 A resize can't go below 48 px on screen, so a box that looks smaller than that jumps to 48 px. Undo it with ↶, zoom in until the box is at least 48 px on screen, and resize there. See [The smallest size](Working-with-Notes#the-smallest-size).
 
+**The box stops growing when I pull the resize handle.**
+The handle has reached the image edge. A box can't leave the image, and pulling further no longer moves its other sides.
+
+**Aa is dimmed and the style panel won't open.**
+Your selection starts or ends inside a tag, or takes only half of a tag pair. Hold the dimmed Aa to see which parts are note text, then select only those. See [What you can select](Working-with-Notes#what-you-can-select).
+
 **Swiping on a note scrolls the page instead of moving the note.**
 That is intended on touch and pen. Tap the box to select it, then drag.
 

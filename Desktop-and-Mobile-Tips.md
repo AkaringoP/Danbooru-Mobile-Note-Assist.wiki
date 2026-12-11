@@ -35,6 +35,7 @@ With a mouse, pressing on any box selects and drags it in one motion. On touch a
 - **Select, then drag.** A swipe over notes you haven't selected scrolls the page.
 - **Tap another box to move on.** You don't need Commit between boxes. See [Switching to another box](Working-with-Notes#switching-to-another-box).
 - **Check with Preview.** 👁 Preview shows the note as Danbooru will render it before you send anything.
+- **Hold a dimmed Aa.** If Aa is dimmed, the selection cuts into a tag. Holding it tints the note's text so you can see where to select. See [What you can select](Working-with-Notes#what-you-can-select).
 - **The style panel opens below** the note popover on narrow screens, so both stay visible.
 - **Color, link and ruby pickers stay open while you scroll.** Only a plain tap outside closes them.
 - **Your work survives the tab being closed in the background.** See [Drafts and Recovery](Drafts-and-Recovery).

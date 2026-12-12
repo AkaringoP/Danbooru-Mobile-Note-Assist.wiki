@@ -26,6 +26,7 @@ The menu opens on every single tap without waiting, and a quick second tap cance
 - **While a note popover is open.** The popover's buttons sit in the same corner on a phone, so the floating button gets out of the way.
 - **While you type in any text field on the page** (comment form, tag editor, and so on). It returns shortly after the field loses focus.
 - **While Danbooru's own note tool is active** (its `Translate` mode or a note edit dialog). The two editors don't run at the same time. Close the native tool and the button returns.
+- **While a window of [Danbooru Personal Favorite Pages](https://github.com/AkaringoP/Danbooru-Personal-Favorite-Pages) is open** (its quick panel or one of its dialogs), if you use that script too. The button would sit on top of the panel's own controls. It returns when the window closes.
 
 ## The arc menu
 

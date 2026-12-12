@@ -42,7 +42,7 @@ With a mouse, a click on empty image space always creates a box as before.
 | **view help** (header) | Opens Danbooru's help page on notes in a new tab. |
 | **Touch zones** (side, dashed box with an eye) | Hold to show the box's invisible corner zones. Useful on small boxes. |
 | **↶ Undo** (side) | Steps back through this note's history: commits, moves, resizes, a delete, and style changes one at a time. Every box has its own history. |
-| **Aa** (side) | Opens the [style panel](#style-markup-the-aa-panel). Off with nothing selected, dimmed for a selection that can't be styled. See [What you can select](#what-you-can-select). |
+| **Aa** (side) | Opens the [style panel](#style-markup-the-aa-panel). Dimmed with nothing selected and for a selection that can't be styled; tapping it then tells you what to select. See [What you can select](#what-you-can-select). |
 | **Commit** | Saves the text and position as this note's local checkpoint and closes the popover. The box stays green. **Nothing is sent** until ✓ Confirm. |
 | **Cancel** | Discards uncommitted changes. A brand-new box that was never committed is removed. A committed or existing note goes back to its last checkpoint. |
 | **Delete** | A brand-new box is removed at once. A committed or existing note turns red and dashed. It is only deleted on the server at ✓ Confirm, so ↶ can bring it back until then. |
@@ -110,7 +110,9 @@ A note is stored as HTML, so the text field shows tags such as `<b>` and `<span 
 - **Text together with whole tag pairs** can be styled too, for example a line that already contains `<b>bold</b>`.
 - **A selection that starts or ends inside a tag**, such as the middle of `<span style="…">`, can't. Neither can one that takes only half of a pair, such as `bold</b> and more`, or one that covers nothing but tags.
 
-For a selection that can't be styled, **Aa is dimmed** and the style panel closes if it was open. Danbooru's own editor doesn't check this; wrapping such a selection would leave broken markup in the note.
+For a selection that can't be styled, **Aa is dimmed** and the style panel closes if it was open. Pressing it shows `Select only the note text, not part of a tag`. Danbooru's own editor doesn't check this; wrapping such a selection would leave broken markup in the note.
+
+With nothing selected Aa is dimmed as well, and a tap shows `Select the text to style first`.
 
 **Hold the dimmed Aa to see where the text is.** While you press it, the parts of the text field that are note text are tinted and the tags are left plain. The tint fades out when you let go. A short tap shows it for a moment.
 

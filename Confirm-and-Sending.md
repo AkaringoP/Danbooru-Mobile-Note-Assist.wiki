@@ -13,7 +13,7 @@ The summary counts only what will really be sent. A new box you never committed 
 
 The popover follows Danbooru's theme. On a light theme (Light, Pumpkin Spice, or Auto on a light system) it has a light background, black text and black counts, and the labels use darker shades of the same colors. On a dark theme it is dark with white counts.
 
-With nothing to send, you get `No changes to confirm` and no popover.
+With nothing to send, you get `No changes to send` and no popover.
 
 ## Translation tags
 

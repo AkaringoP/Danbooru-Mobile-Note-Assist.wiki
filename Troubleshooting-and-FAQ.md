@@ -36,7 +36,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 ## Questions
 
 **The 📝 button isn't there.**
-The script runs only on post pages (`/posts/{id}`). Check that your userscript manager shows it as enabled for `danbooru.donmai.us`. The button also hides while you type in a text field and while Danbooru's own note tool is open.
+The script runs only on post pages (`/posts/{id}`). Check that your userscript manager shows it as enabled for `danbooru.donmai.us`. The button also hides while you type in a text field, while Danbooru's own note tool is open, and while a window of the Personal Favorite Pages script is open. See [When the button hides](The-Interface#when-the-button-hides).
 
 **Do I need a Danbooru account?**
 Yes. The script uses your existing Danbooru login. It has no login of its own and asks for no extra permissions. Without a logged-in account that is allowed to edit notes, Danbooru answers `HTTP 403`.

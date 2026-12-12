@@ -49,8 +49,19 @@ Leaving Edit mode with unsent changes throws them away, so the script asks first
 
 ## Moving the floating button
 
-1. Press and hold the button for about 1 second. A short vibration (where the device supports it) and a `✥ Drag to reposition` message confirm drag mode. The button turns orange and grows.
+1. Press and hold the button for about 1 second. A short vibration (where the device supports it) and a `Drag to reposition` message confirm drag mode. The button turns orange and grows.
 2. Drag it anywhere. It stays inside the screen with a margin.
 3. Release. The position is saved in your browser and kept across pages and reloads.
 
 A short tap never starts drag mode, so you won't trigger it by accident.
+
+## Messages
+
+Short messages appear at the bottom of the screen. While the note popover is there, typically with the keyboard up, they appear at the top instead, so they never cover Commit, Cancel or Delete.
+
+- **They leave by themselves** after 4 to 8 seconds, depending on how long the text is.
+- **Tap a message to close it sooner.** Nothing else reacts to that tap: the popover, the keyboard and the arc menu stay as they are.
+- **The border shows the kind:** green for success, yellow for a warning, red for an error. Warnings and errors also start with `⚠️`.
+- **The draft prompt is the exception.** It stays until you choose **Restore** or **Discard**. See [Drafts and Recovery](Drafts-and-Recovery).
+
+What each message means is listed in [Troubleshooting and FAQ](Troubleshooting-and-FAQ).

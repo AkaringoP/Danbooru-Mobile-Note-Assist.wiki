@@ -3,6 +3,7 @@
 **Manual**
 - [The Interface](The-Interface)
 - [Working with Notes](Working-with-Notes)
+- [Embedded Notes](Embedded-Notes)
 - [Confirm and Sending](Confirm-and-Sending)
 - [Drafts and Recovery](Drafts-and-Recovery)
 - [Desktop and Mobile Tips](Desktop-and-Mobile-Tips)

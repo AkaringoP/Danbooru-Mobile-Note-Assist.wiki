@@ -54,6 +54,8 @@ The popover is the Edit view's, a little taller, with two tabs. Its size is the 
 - **Every change shows on the image at once.**
 - **Every change is one ↶ step.** A slider drag is one step however far it went.
 - **Commit, Cancel, Delete and History** are the same buttons as in the Edit view.
+- **A tap on the image** closes the popover and keeps your changes, as with Commit. **Cancel** or `Esc` throws them away.
+- **The note's length** (`54 / 5000`) and **view help** are on the bottom line, next to the version.
 
 Side buttons:
 
@@ -74,7 +76,7 @@ Side buttons:
 
 - **Swatches:** white, black, the colors other notes on this post already use, and Danbooru's default (the dashed one, which takes your color out).
 - **HEX field:** six digits, such as `#fff6d8`.
-- **Eyedropper:** reads the bubble's color from the image under the note. It takes the most common color there, not an average, so the lettering doesn't tint it. Where the area isn't mostly one color it still fills in its best guess and says `⚠️ Mixed colors here — check the color`.
+- **Eyedropper:** tap it, then tap the spot whose color you want: anywhere on the image, such as a bit of the bubble between the letters, or the background next to the note. While it waits, the selected note is hidden so you can see the image under it (`Tap a spot to pick its color — note hidden`); it comes back after the tap. It reads a small circle around the spot, about 3 px on screen, from the image file and takes its middle value, so a thin line or JPEG noise doesn't tint it. One tap picks one color, as one ↶ step. Tap the eyedropper again or press `Esc` to stop without picking. You can scroll and zoom while it waits; zoom in to hit a small spot.
 
 There is no transparent choice: Danbooru draws a see-through color as its default color.
 
@@ -139,7 +141,9 @@ Saved looks are kept in your browser, for all posts.
 
 The note's text, as in the Edit view, markup included. Select text and tap **Aa** for bold, color, stroke, font and the rest.
 
-The first lines of a styled note are often tags. The field scrolls so the line your text starts on is at the top.
+The first lines of a styled note are often tags. The field scrolls so the line your text starts on is at the top, and **the tags are dimmed**, so the words of the note stand out. The text itself, the cursor and the selection look as usual.
+
+**With a mouse**, the cursor is already in the note when this row comes up, before its first word, ready to type. Coming back to the row while typing keeps the cursor where you left it. On a phone nothing is focused until you tap the field, so the keyboard doesn't come up when you only want to read.
 
 ### Size & align
 

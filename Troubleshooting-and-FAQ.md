@@ -9,7 +9,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `⚠️ Over 5000 characters — shorten and Commit, or Cancel / Delete` | You tried to switch boxes while the current note is over Danbooru's limit. | Shorten it and Commit, or Cancel, or Delete. See [The 5000-character limit](Working-with-Notes#the-5000-character-limit). |
 | `⚠️ Preview failed — …` | Danbooru refused to preview the note. The text after the dash is its reason. | Fix what the reason names. If there is no reason, check your connection and that you are logged in. |
 | `Select the text to style first` | You tapped **Aa** with nothing selected. | Select text in the text field, then tap Aa. |
-| `Select only the note text, not part of a tag` | You pressed **Aa** with a selection that starts or ends inside a tag, or takes half of a tag pair. | Hold Aa to see which parts are note text and select only those. See [What you can select](Working-with-Notes#what-you-can-select). |
+| `Select only the note text, not part of a tag` | You pressed **Aa** with a selection that cuts through a tag between two pieces of text, takes half of a tag pair with text on both sides, or covers only tags. (Tags hanging off the ends are left out for you.) | Hold Aa to see which parts are note text and select only those. See [What you can select](Working-with-Notes#what-you-can-select). |
 | `Nothing to undo for this note` | ↶ has no earlier step for this box. | Nothing. |
 | `⚠️ Image info unavailable — refresh the page` | The image's size could not be loaded, so a box can't be placed. | Reload the page and enter Edit mode again. |
 | `⚠️ Image not on screen` | The image isn't visible where you tapped. | Scroll the image into view and tap again. |
@@ -23,7 +23,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | Message | Meaning | What to do |
 |---|---|---|
 | `Embed mode on` / `Edit mode on` | You switched view from the arc menu. | Nothing. Your notes and their history are the same in both. |
-| `⚠️ Mixed colors here — check the color` | The eyedropper found no single main color under the note. Its best guess is filled in. | Look at the color. Fix it with a swatch or the HEX field, or shrink the note onto the plain part of the bubble and try again. |
+| `Tap a spot to pick its color — note hidden` | You pressed the eyedropper. The selected note is hidden while it waits. | Tap the spot whose color you want. A second press or `Esc` stops without picking. |
 | `⚠️ Couldn't read the image — use HEX or a swatch` | The image file could not be loaded for the eyedropper. The eyedropper stays off on this page. | Pick a swatch or type the color. |
 | `⚠️ Box too large to turn that far — make it smaller first` | At that angle the note's corners would reach past the image wherever it is put. Danbooru would push it back. | Make the box smaller or choose a smaller angle. |
 | `⚠️ Angle must be from −360 to 360` | The angle field got a number outside that range. | Type one inside it. |
@@ -91,7 +91,13 @@ A resize can't go below 48 px on screen, so a box that looks smaller than that j
 The handle has reached the image edge. A box can't leave the image, and pulling further no longer moves its other sides.
 
 **Aa is dimmed and the style panel won't open.**
-Either nothing is selected, or your selection starts or ends inside a tag or takes only half of a tag pair. Tap Aa and a message says which. For a selection that cuts into a tag, hold the dimmed Aa to see which parts are note text, then select only those. See [What you can select](Working-with-Notes#what-you-can-select).
+Either nothing is selected, or your selection cuts through a tag between two pieces of text, or takes only half of a tag pair with text on both sides. (Tags hanging off the ends of a selection are left out for you, so a selection that is a character off is fine.) Tap Aa and a message says which. For a selection that cuts into a tag, hold the dimmed Aa to see which parts are note text, then select only those. See [What you can select](Working-with-Notes#what-you-can-select).
+
+**I tapped the image to close a note and my changes stayed. How do I throw them away?**
+Since v6.0.1 a tap on the image closes the note **keeping** what you did, like Commit. Tap the box again and use ↶ to step back. To leave without keeping changes, use **Cancel** or `Esc` instead of tapping the image.
+
+**The eyedropper picked the wrong color.**
+It takes the color of the exact spot you tap. Tap ↶, zoom in, and tap a plain part of the bubble between the letters.
 
 **A message is covering something I want to tap.**
 Tap the message. It closes at once and nothing else changes. Then tap what was under it.

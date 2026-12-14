@@ -2,7 +2,7 @@ Phones close background tabs without asking. So that an hour of boxes isn't lost
 
 ## What is saved, and when
 
-- The draft holds your Edit-mode work on **one post**: new boxes, edits, moves and deletions that have not been sent.
+- The draft holds your unsent work on **one post**, from either view: new boxes and covers, edits, moves and deletions, and the [Embed notes switch](Confirm-and-Sending#the-embed-notes-switch) if you changed it.
 - It is saved when the page goes to the background, is closed, or is about to be reloaded. Nothing is saved while you are simply working.
 - It stays in **your browser only** (`localStorage`). It is never uploaded.
 - It expires after **24 hours**. Expired drafts for any post are cleaned up the next time you open a post page.
@@ -13,7 +13,7 @@ Open the same post again. A message appears:
 
 > Saved draft found (3 notes). Restore your work?
 
-- **Restore** turns Edit mode on and puts every box back as it was.
+- **Restore** turns Edit mode on and puts every box back as it was. It opens in the Edit view; switch to Embed from the arc menu if that is where you were.
 - **Discard** deletes the draft.
 
 ## When a draft is discarded

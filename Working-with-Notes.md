@@ -11,7 +11,7 @@ Everything on this page happens in the Edit view (✏️). See [The Interface](T
 
 The default box is 10% of the image's shorter side, between 48 and 150 px **on screen**, whatever the zoom level. Zoomed in, it covers less of the image, so to mark something small, such as a single glyph, pinch-zoom in first. 48 px is also the smallest size a resize allows, so a new box never jumps in size the first time you touch a resize handle.
 
-While a popover is open, tapping empty image space closes it instead of creating another box. Tap again to create the next one.
+While a popover is open, tapping empty image space closes it instead of creating another box, and **keeps what you did**, as if you had tapped Commit: the text, moves and resizes. A new box left empty is removed. To throw changes away, use **Cancel** or `Esc` instead. Tap again to create the next one.
 
 ### Taps near a box
 
@@ -57,6 +57,8 @@ You don't have to tap Commit before moving on. Tapping another box closes the cu
 - A **new box with text** is committed for you, exactly as if you had tapped Commit. ↶ can still undo it.
 - A **new box left empty** is removed.
 - **Edits to an existing note** stay on the box (green) and wait for ✓ Confirm.
+
+Tapping empty image space closes the popover the same way, except that an existing note's edits become its checkpoint, as with Commit, so a later Cancel no longer undoes them. ↶ still does.
 
 The exception is a note over the length limit, described next.
 
@@ -116,7 +118,8 @@ A note is stored as HTML, so the text field shows tags such as `<b>` and `<span 
 
 - **Text between the tags** can be styled.
 - **Text together with whole tag pairs** can be styled too, for example a line that already contains `<b>bold</b>`.
-- **A selection that starts or ends inside a tag**, such as the middle of `<span style="…">`, can't. Neither can one that takes only half of a pair, such as `bold</b> and more`, or one that covers nothing but tags.
+- **Tags hanging off the ends are left out for you.** If a selection runs a little past the text into tags, such as `>This is it</b>` or the middle of `<span style="…">` up to the text after it, the style goes on the text alone. This is the usual case when selection handles land one character off on a phone.
+- **A tag cut between two pieces of text** can't be left out, so such a selection can't be styled: for example `bold</b> and more`, which takes only half of a pair with text on both sides. Neither can a selection that covers nothing but tags.
 
 For a selection that can't be styled, **Aa is dimmed** and the style panel closes if it was open. Pressing it shows `Select only the note text, not part of a tag`. Danbooru's own editor doesn't check this; wrapping such a selection would leave broken markup in the note.
 

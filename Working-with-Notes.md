@@ -1,4 +1,4 @@
-Everything on this page happens in Edit mode (✏️). See [The Interface](The-Interface) for how to turn it on.
+Everything on this page happens in the Edit view (✏️). See [The Interface](The-Interface) for how to turn it on. Drawing notes on the image, with box colors, round corners and rotation, is the Embed view's job: see [Embedded Notes](Embedded-Notes).
 
 ## Creating a note
 
@@ -92,15 +92,23 @@ Select text in the text field, then tap **Aa**. Each button changes only the sel
 | **Semantic** | tn / code | `<tn>` (translator's note) / `<code>` |
 | **Link** | a | Asks for a URL. A pasted Danbooru URL becomes a relative link. |
 | **Ruby** | ruby | Asks for a reading and wraps the text as `<ruby>base<rt>reading</rt></ruby>`. |
-| **Color** | Text / Strk / BG | 14 swatches plus a HEX field. Stroke has an Advanced section for thickness (1 to 3 px) and sides. |
+| **Color** | Text / Strk / BG | 14 swatches plus a HEX field. Stroke has an Advanced section for thickness (1 to 3 px) and sides. See [Changing a stroke](#changing-a-stroke). |
 | **Size** | dropdown | −2 / −1 / Default / +1 / +2 / +3 (70% / 85% / normal / 125% / 150% / 200%). |
-| **Font** | dropdown | Danbooru's 12 note fonts, each shown in its own typeface. |
+| **Font** | list | Danbooru's 12 note fonts, each shown in its own typeface, on a phone as well. |
 
 The transparent swatch (Strk and BG) clears that property. For Text, black does the same, because black is already the default.
 
 Each style change is one step for ↶. Plain typing uses the browser's own undo, so ↶ isn't filled with single keystrokes.
 
-On screens narrower than about 600 px the style panel opens below the note popover; on wider screens it opens beside it.
+The style panel opens where there is room: to the right of the note popover, else to its left, else below it. It keeps its side while you pan or zoom.
+
+### Changing a stroke
+
+The Stroke picker opens on the stroke the selected text already has: its color is in the HEX field, and its thickness and sides are under Advanced.
+
+- **Choose only a new color** and the stroke keeps its thickness and sides.
+- **`Custom stroke`** means the stroke was written by hand in a shape the picker can't draw. A new color still keeps it; choosing a thickness replaces it.
+- **The transparent swatch removes the stroke** and leaves a shadow from the Embed view's [Shadow](Embedded-Notes#shadow) row in place.
 
 ### What you can select
 
@@ -135,6 +143,8 @@ Each selected box has four invisible corner zones with generous touch padding:
 Each corner zone is 32 × 32 px on screen at any zoom. On a very small box (under about 16 px on screen) the top and bottom zones overlap; where they do, the bottom zone wins. Hold the touch-zone button in the popover to see the zones.
 
 The box always stays inside the image. A resize handle stops at the image edge: pulling it further does nothing, and the rest of the box stays where it is.
+
+A note with a **rotation** in its box settings stops a little earlier: Danbooru pushes a turned note back when its corners reach past the image, so the script doesn't let you put one there. See [Rotate](Embedded-Notes#rotate).
 
 **On a touch screen or with a pen, tap a box to select it, then drag.** A swipe that starts on a box you haven't selected scrolls the page and leaves the box where it is. This keeps a scroll through a post full of notes from moving someone's note by accident. With a mouse, press-and-drag works on any box in one motion.
 

@@ -5,7 +5,7 @@ The 📝 button in the bottom-right corner is the script's only entry point.
 | Gesture | What it does |
 |---|---|
 | **Single tap** | Opens the [arc menu](#the-arc-menu). |
-| **Double-tap** (within about 0.3 s) | Toggles Edit mode on or off. The icon flips between 📝 (idle) and ✏️ (Edit mode). If the first tap had started to open the arc menu, it closes again. |
+| **Double-tap** (within about 0.3 s) | Turns editing on (in the Edit view) or off. The icon is 📝 when idle, ✏️ in the Edit view and 🎨 in the Embed view. If the first tap had started to open the arc menu, it closes again. |
 | **Long-press** (about 1 s) | Enters drag-to-reposition mode. See [Moving the floating button](#moving-the-floating-button). |
 
 The menu opens on every single tap without waiting, and a quick second tap cancels it. So a fast double-tap works as a toggle when you don't need the menu.
@@ -15,7 +15,8 @@ The menu opens on every single tap without waiting, and a quick second tap cance
 | Look | Meaning |
 |---|---|
 | 📝 | Idle. The script is doing nothing on the page. |
-| ✏️ | Edit mode is on. |
+| ✏️ | Editing is on, in the Edit view. |
+| 🎨 | Editing is on, in the Embed view. |
 | **Orange glow, rippled edge, number badge** | You have unsent changes. The number is exactly how many changes ✓ Confirm would send. Nothing has reached the server yet. |
 | ⏳ | Sending. The page is locked until the requests finish. |
 | **Green glow** | Everything was sent. The page reloads a moment later. |
@@ -30,23 +31,29 @@ The menu opens on every single tap without waiting, and a quick second tap cance
 
 ## The arc menu
 
-Tap the floating button once to open a two-item arc:
+Tap the floating button once to open a three-item arc:
 
-<img width="675" height="364" alt="1000025002" src="https://github.com/user-attachments/assets/b5b636bd-d0f6-4477-adc9-03ece2babc57" />
+<!-- SCREENSHOT (replace the two-item one): 01-arc-menu.png -->
 
-- **✏️ Edit** toggles Edit mode, the same as double-tapping the floating button.
+- **✏️ Edit** opens the Edit view: the image as it is, with a text field for each note.
+- **🎨 Embed** opens the Embed view: every note drawn on the image the way Danbooru draws an embedded note. See [Embedded Notes](Embedded-Notes).
 - **✓ Confirm** sends your local changes to the server. See [Confirm and Sending](Confirm-and-Sending). It glows orange while there is something to send.
 
-## Idle vs Edit mode
+While editing, the item of the view you are in turns editing **off**, and the other one **switches view**. Switching keeps your notes, their ↶ history and the draft.
+
+## Idle, Edit and Embed
 
 | State | What you see | What you can do |
 |---|---|---|
 | **Idle** | The 📝 button only. | Nothing else. The script leaves the page alone. |
-| **Edit mode** | The ✏️ button, and every existing note as a colored box. | Tap a box to edit it. Tap empty image space to drop a new box. |
+| **Edit view** | The ✏️ button, and every existing note as a colored box. | Tap a box to edit its text. Tap empty image space to drop a new box. |
+| **Embed view** | The 🎨 button, and every note drawn on the image as an embedded note. | Tap a note to style its box and text. Tap empty image space to drop a cover. |
 
-Entering Edit mode loads the image's size and the post's existing notes from Danbooru. Existing notes become boxes you can move, edit or delete.
+Turning editing on loads the image's size and the post's existing notes from Danbooru. Existing notes become boxes you can move, edit or delete.
 
-Leaving Edit mode with unsent changes throws them away, so the script asks first.
+The two views are two ways of looking at the same notes. The rest of this manual says "Edit mode" for editing being on, in either view, unless a page says otherwise.
+
+Turning editing off with unsent changes throws them away, so the script asks first.
 
 ## Moving the floating button
 

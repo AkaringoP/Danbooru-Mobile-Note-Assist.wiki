@@ -4,7 +4,7 @@
 
 | Shortcut | When | Action |
 |---|---|---|
-| `Shift + N` | No popover open, no text field focused | Toggle Edit mode. A message confirms the new state. |
+| `Shift + N` | No popover open, no text field focused | Turn editing on (in the Edit view) or off (from either view). A message confirms the new state. |
 | `Shift + Enter` | Edit mode on, no popover open, no text field focused | Run ✓ Confirm without opening the arc menu. |
 | `Ctrl/Cmd + Enter` | In the note's text field | Commit the note, the same as tapping **Commit**. |
 | `Ctrl/Cmd + Enter` | Confirm popover or error window open | The main action: **Submit** or **Retry**. |
@@ -37,9 +37,17 @@ With a mouse, pressing on any box selects and drags it in one motion. On touch a
 - **Check with Preview.** 👁 Preview shows the note as Danbooru will render it before you send anything.
 - **Hold a dimmed Aa.** If Aa is dimmed while text is selected, the selection cuts into a tag. Holding it tints the note's text so you can see where to select. See [What you can select](Working-with-Notes#what-you-can-select).
 - **Tap a message to close it.** Messages move to the top of the screen while the note popover is at the bottom, and a tap dismisses one early. See [Messages](The-Interface#messages).
-- **The style panel opens below** the note popover on narrow screens, so both stay visible.
+- **The style panel opens below** the note popover when there is no room beside it, so both stay visible.
 - **Color, link and ruby pickers stay open while you scroll.** Only a plain tap outside closes them.
 - **Your work survives the tab being closed in the background.** See [Drafts and Recovery](Drafts-and-Recovery).
+
+### In the Embed view
+
+- **A drag that starts on a row of controls never scrolls the page.** A slider's thumb missed by a few pixels used to move the page and the popover with it. Scroll from the tab names, the side buttons or the Commit row, or outside the popover. Two fingers still zoom.
+- **Sliders catch at round values**: every 45° in Rotate, and 100 / 150 / 200% in Size. Use the − / + buttons or the field for the values in between.
+- **Hold a saved look to delete it.** On a desktop, right-click it.
+- **Tap Show original** to read the lettering under a cover without moving it.
+- **The eyedropper reads the image file, not the screen**, so it works the same at any zoom, and under a cover that already hides the bubble.
 
 ## Next to Danbooru's own note tool
 

@@ -18,11 +18,36 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `Discard all changes and turn off?` | You are leaving Edit mode with unsent changes. | **OK** discards them. **Cancel** keeps you in Edit mode so you can Confirm. |
 | `Saved draft found (N notes). Restore your work?` | Unsent work from an earlier visit to this post was kept. | See [Drafts and Recovery](Drafts-and-Recovery). |
 
+### In the Embed view
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `Embed mode on` / `Edit mode on` | You switched view from the arc menu. | Nothing. Your notes and their history are the same in both. |
+| `⚠️ Mixed colors here — check the color` | The eyedropper found no single main color under the note. Its best guess is filled in. | Look at the color. Fix it with a swatch or the HEX field, or shrink the note onto the plain part of the bubble and try again. |
+| `⚠️ Couldn't read the image — use HEX or a swatch` | The image file could not be loaded for the eyedropper. The eyedropper stays off on this page. | Pick a swatch or type the color. |
+| `⚠️ Box too large to turn that far — make it smaller first` | At that angle the note's corners would reach past the image wherever it is put. Danbooru would push it back. | Make the box smaller or choose a smaller angle. |
+| `⚠️ Angle must be from −360 to 360` | The angle field got a number outside that range. | Type one inside it. |
+| `Nothing to flip — it looks the same flipped` | The box has the same shape when mirrored that way. | Nothing. To mirror the letters, use **Text › Mirror**. |
+| `⚠️ Can’t flip this box — its corners or angle are custom` | The corners or the rotation were written by hand in a form the script can't read. | Edit them in the text, or set them again with the Corners and Rotate rows. |
+| `⚠️ Too many layers here — Danbooru has only 6 levels` | The overlapping notes can't be put in that order with Danbooru's six levels. | Move a different note, or reduce the overlap. |
+| `Covers a text note — put the text on top in Order` | The new cover lies over a note with text and would hide it. | Select the text note and move it up in **Box › Order**. |
+| `Tap the note to copy its look from` | You tapped **Copy**. | Tap the note whose look you want. Any other action ends Copy. |
+| `That note looks the same — nothing to copy` | The note you tapped already has this look. | Nothing. |
+| `✓ Saved as Look N — hold it to delete` | The look was added to the Presets row. | Nothing. |
+| `⚠️ 10 looks saved — hold one to delete it` | The Presets row is full. | Hold a saved look and delete it, then Save. |
+| `Add this box to N notes without one?` | **Apply to others** is about to change that many notes. | **Apply** or **Cancel**. One ↶ takes it back, and the Confirm summary lists them as `Box added`. |
+| `⚠️ Stroke hides the shadow — raise Distance` | The shadow you set is covered by the text's stroke on this screen. | Raise Distance, or make the stroke thinner. |
+| `⚠️ Stroke would hide it — move it or recolor it` | That shadow would look like part of the stroke. It was not set. | Choose another direction, a longer distance or another color. |
+| `⚠️ The note would pass 5000 characters — not changed` | The change would make the note longer than Danbooru allows. | Shorten the text first. |
+| `⚠️ Too many previews — paused for a minute` | Danbooru asked the script to slow down its preview requests. New text is drawn dimmed until it resumes. | Keep working. Nothing is lost, and sending is not affected. |
+| `Custom corners — edit them in the text` and similar, inside a row | That value was written by hand in a form the row can't show, so the row is switched off for this note and leaves the value alone. | Edit it in **Text › Text**, or leave it. |
+
 ### While sending
 
 | Message | Meaning | What to do |
 |---|---|---|
 | `No changes to send` | Nothing is pending. A new box counts only after **Commit**. | Commit at least one box, or change an existing note. |
+| `Embed notes flag` in the error window | The notes were saved but the post's embedded-notes setting was not. | **Retry**. |
 | `⚠️ Couldn't load tags — try again` | The post's current tags could not be read, so the Confirm popover did not open. Nothing was sent. | Check your connection and Confirm again. |
 | `HTTP 422 — …` | Danbooru rejected that change. The text is its reason, e.g. `Note must be inside the image` or `Body is too long (maximum is 5000 characters)`. | Fix that note and Confirm again. The other changes in the batch were handled separately. |
 | `HTTP 403 — Access denied` | Danbooru did not allow the change. Usually you are not logged in, or your account can't edit notes on this post. | Log in to Danbooru, reload, and try again. |
@@ -83,6 +108,30 @@ Versions before 5.1.2 stopped working with Preview after a change on Danbooru's 
 **The page zooms in when I tap the text field (iPhone), or the popover runs off the screen.**
 Both were fixed in 5.1.0. Update the script.
 
+**I gave a note a color and round corners, but on Danbooru it looks like any other note.**
+Box settings are drawn only on a post with embedded notes turned on. Send again with the **Embed notes** switch on in the Confirm popover. See [The Embed notes switch](Confirm-and-Sending#the-embed-notes-switch).
+
+**The Embed view shows a color, but Danbooru draws its default one.**
+The color in the note is see-through (an `rgba()` or 8-digit value typed by hand). Danbooru ignores those. Pick a solid color in **Box › Color**.
+
+**I turned a note and it moved.**
+Its corners would have reached past the image, where Danbooru pushes a turned note back and marks it out of bounds. The script moves it in by as much as needed, and moves it back when you turn it back. See [Rotate](Embedded-Notes#rotate).
+
+**A turned note won't go all the way to the edge.**
+Same reason. A turned note has to keep its corners inside the image, a few pixels short of the right and bottom edges.
+
+**The text I just typed is pale in the Embed view.**
+The script is waiting for Danbooru's rendering of it. It turns solid within a second or so. If it stays pale, the request failed; it is tried once more by itself, and typing again asks again.
+
+**Order is dimmed.**
+No other note overlaps the selected one, so there is nothing to order.
+
+**A row says `Custom … — edit … in the text` and its controls are off.**
+The note has a value written by hand that the row can't read. The script never rewrites what it can't read. Change it in **Text › Text**.
+
+**Why does Apply to others change other people's notes?**
+It adds an empty box to every note on the post that has none, so all of them are drawn alike once the post has embedded notes. Their text is not touched. It asks first, one ↶ undoes it, and the Confirm summary shows the count as `Box added` before anything is sent.
+
 **Can I change only the translation tags?**
 No. Confirm needs at least one note change. Use Danbooru's own tag editor for tags alone.
 
@@ -90,7 +139,7 @@ No. Confirm needs at least one note change. Use Danbooru's own tag editor for ta
 Unsent work on a post is kept as a draft for 24 hours. See [Drafts and Recovery](Drafts-and-Recovery).
 
 **What does the script store, and where does it send data?**
-It stores the button position and drafts in your browser and talks only to Danbooru. Details are in the README under [Storage & Privacy](https://github.com/AkaringoP/Danbooru-Mobile-Note-Assist#storage--privacy).
+It stores the button position, drafts and your saved box looks in your browser and talks only to Danbooru. Details are in the README under [Storage & Privacy](https://github.com/AkaringoP/Danbooru-Mobile-Note-Assist#storage--privacy).
 
 **I found a bug.**
 Open an [issue](https://github.com/AkaringoP/Danbooru-Mobile-Note-Assist/issues) with the script version (shown at the bottom of the note popover), your browser and device, and the steps that lead to the problem.

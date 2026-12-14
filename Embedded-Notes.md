@@ -1,0 +1,202 @@
+Danbooru can draw a post's notes **on the image**: a box in the bubble's color over the original lettering, with the translation on top. These are *embedded notes*. Until now that meant typing HTML and CSS by hand. From v6.0 the script has a second view, **Embed**, where you do it with buttons and sliders and see the result on the image as you go.
+
+<!-- SCREENSHOT: 03-embed-view.png — a post in the Embed view -->
+
+Everything on this page happens in the Embed view. The Edit view works as described in [Working with Notes](Working-with-Notes); both show the same notes.
+
+## Edit view and Embed view
+
+Open the arc menu and tap **🎨 Embed**. The floating button shows 🎨 while you are in it.
+
+| | Edit view (✏️) | Embed view (🎨) |
+|---|---|---|
+| **The image** | As it is, with every note as a colored box. | Every note drawn the way Danbooru draws an embedded note: box color, round corners, rotation, text. |
+| **A tap on empty image** | Makes an empty text note. | Makes a [cover](#covers). |
+| **The popover** | Text field and Preview. | Two tabs, **Box** and **Text**, with a row of controls each. |
+
+- **Switching views keeps everything**: your notes, each note's ↶ history and the draft. Tap the other view's item in the arc menu. A note that is open is closed first, the same as tapping another box.
+- **Tapping the item of the view you are in turns editing off.** So does a double-tap on the floating button, or `Shift + N`.
+- **You can use the Embed view on any post**, with or without notes, whether or not the post has embedded notes turned on yet. See [Sending](#sending-the-embed-notes-switch).
+
+### What the outlines mean
+
+Each note keeps the Edit view's color as an outline around what is drawn:
+
+| Outline | Meaning |
+|---|---|
+| **Blue, dashed** | On the server, no local changes. |
+| **Green** | Has local changes that are not sent yet. |
+| **Red** | Marked for deletion. |
+| **Orange** | Selected. Its own rectangle is shown dashed as well; that is the part you drag and resize. |
+
+Text you have just typed is drawn **dimmed** for a moment. The script asks Danbooru how it will render the note, and draws it at full strength once the answer is in. What you then see is what readers will see.
+
+Moving, resizing, the corner zones, ↶, Commit, Cancel, Delete and History work as in the Edit view.
+
+## Covers
+
+A **cover** is a note with a box and no text: a white rectangle that hides the original lettering.
+
+<!-- SCREENSHOT: 04-cover.png — a new cover over a bubble's text -->
+
+- **Tap empty image space** to make one. Its popover opens on the **Box** tab.
+- **Drag its corners** until it hides the lettering, then give it the bubble's [color](#color) and [corners](#corners).
+- **To put the translation on it**, open **Text › Text** and type. The text and its cover are one note.
+- **A cover you never touched goes away** when you tap elsewhere. One you moved, resized or styled is kept, as if you had tapped Commit.
+- **Cancel** and **Delete** remove a new cover either way.
+
+A new cover drawn over a note that has text says `Covers a text note — put the text on top in Order`. See [Order](#order).
+
+## The Embed popover
+
+The popover is the Edit view's, a little taller, with two tabs. Its size is the same on every tab and row.
+
+- **Every change shows on the image at once.**
+- **Every change is one ↶ step.** A slider drag is one step however far it went.
+- **Commit, Cancel, Delete and History** are the same buttons as in the Edit view.
+
+Side buttons:
+
+| Button | What it does |
+|---|---|
+| **Show original** (a picture with a box over it) | Hides the selected note's box and text so you can read what is under it. Tap again to bring them back. It turns itself off when you select another note. |
+| **↶ Undo** | Steps back through this note's history. |
+| **Touch zones** (Box tab) | Hold to show the corner zones. |
+| **Aa** (Text tab) | Opens the [style panel](Working-with-Notes#style-markup-the-aa-panel) for the selected text. |
+
+<!-- SCREENSHOT: 14-show-original.png — Show original on -->
+
+## The Box tab
+
+### Color
+
+<!-- SCREENSHOT: 05b-color-eyedropper.png — the Color row after the eyedropper -->
+
+- **Swatches:** white, black, the colors other notes on this post already use, and Danbooru's default (the dashed one, which takes your color out).
+- **HEX field:** six digits, such as `#fff6d8`.
+- **Eyedropper:** reads the bubble's color from the image under the note. It takes the most common color there, not an average, so the lettering doesn't tint it. Where the area isn't mostly one color it still fills in its best guess and says `⚠️ Mixed colors here — check the color`.
+
+There is no transparent choice: Danbooru draws a see-through color as its default color.
+
+### Corners
+
+<!-- SCREENSHOT: 06-corners.png — an oval made with the two sliders -->
+
+1. **Pick what to round** on the small drawing: one corner, the two corners of one side, or all four (the circle in the middle).
+2. **Drag the slider.**
+
+The two sliders are linked at first and give a round corner. Tap the **link** button between them to move them separately, for an oval corner. Unlinked, both at the far end make the box an ellipse.
+
+### Rotate
+
+<!-- SCREENSHOT: 09-rotate.png — a caption turned to match the drawing -->
+
+- **Slider:** −180° to 180°. It catches at every 45°.
+- **`−1°` / `+1°` and the angle field:** for an exact angle. Press Enter or leave the field to apply it.
+- **Three flips:** mirror the box's shape left to right, top to bottom, or both. The corners swap sides and the angle turns the other way. The text is **not** mirrored; for that see [Mirror](#mirror).
+- **0°** takes the rotation out.
+
+**A turned note has to stay inside the image.** Danbooru moves a turned note back in, and marks it out of bounds, when its corners reach past the image's edge. So:
+
+- When an angle makes a corner stick out, the note **moves in** by as much as needed. Turn it back and it returns to where it was.
+- An angle that fits nowhere is refused: `⚠️ Box too large to turn that far — make it smaller first`.
+- A turned note **can't be dragged or resized** past that limit, in either view. It stops a few pixels short of the right and bottom edges.
+
+### Order
+
+When notes overlap, this row decides which is on top.
+
+<!-- SCREENSHOT: 10a-order-before.png and 10b-order-after.png — a text note moved above its cover -->
+
+- It lists the selected note and the notes that overlap it, **top first**.
+- **▲ ▼** move a note up or down.
+- **⚠** marks notes whose order isn't fixed: Danbooru stacks them by where they happen to come in the page. Moving one fixes it.
+- The row is dimmed when nothing overlaps the selected note.
+
+Danbooru has six levels for this. A move may also change the level of the notes around it; they turn green and are sent with your next ✓ Confirm. If a pile can't be arranged in six levels: `⚠️ Too many layers here — Danbooru has only 6 levels`.
+
+### Presets
+
+A *look* is a box's color and corners, the text's place in the box, and the note's alignment and font size. It never includes rotation or order.
+
+<!-- SCREENSHOT: 11-presets.png — Recent, the three built-in looks and a saved one -->
+
+| Control | What it does |
+|---|---|
+| **Recent** | The look of the last box you edited. |
+| **Bubble / Round / Square** | Three built-in white boxes. |
+| **Look 1, 2, …** | Looks you saved, up to ten. **Hold one** to delete it. |
+| **Save** | Saves the selected note's look. |
+| **Clear** | Takes the box settings out of the note. The text stays. |
+| **Copy** | Then tap another note: its look is copied to this one. |
+| **Apply to others** | Gives this box to **every note on the post that has no box yet**. It asks first, with the number of notes. Their text is not touched, and one ↶ takes it all back. |
+
+Saved looks are kept in your browser, for all posts.
+
+## The Text tab
+
+### Text
+
+The note's text, as in the Edit view, markup included. Select text and tap **Aa** for bold, color, stroke, font and the rest.
+
+The first lines of a styled note are often tags. The field scrolls so the line your text starts on is at the top.
+
+### Size & align
+
+<!-- SCREENSHOT: 07-text.png and 08-size-align.png — typed text, then sized to fit the bubble -->
+
+| Control | What it does |
+|---|---|
+| **Font size** (− / field / + and slider) | With text selected, sizes the selection. With nothing selected, sizes the whole note. The slider catches at 100, 150 and 200%. |
+| **Left / center / right** | Aligns the lines. |
+| **No wrap** (↔) | Keeps the text on one line. |
+| **Position** (3 × 3 pad) | Where the text sits in the box: a corner, a side or the middle. |
+
+Sizes are percentages because Danbooru scales note text with the image: a note looks the same on a phone and on a desktop.
+
+### Mirror
+
+<!-- SCREENSHOT: 12-mirror.png -->
+
+Turns the letters over: **Left–right**, **Top–bottom** or **Both**. For text seen in a mirror or through glass. Tap the lit button again to take the mirror out.
+
+### Shadow
+
+<!-- SCREENSHOT: 13-shadow.png -->
+
+One shadow for the whole note.
+
+- **Direction pad:** tap where the shadow falls. The middle is a **glow** all around. Tap the lit cell to remove the shadow.
+- **Distance** and **Blur** sliders.
+- **Color:** black, white or HEX.
+
+A shadow and a stroke (style panel › Strk) can be used together. When the stroke is thick enough to cover the shadow on your screen, the row says `Hidden by the stroke`; raise Distance.
+
+## Sending: the Embed notes switch
+
+Box settings are only drawn on a post that has **embedded notes** turned on. On other posts Danbooru shows the notes the usual way and ignores the box.
+
+<!-- SCREENSHOT: 15b-confirm.png — the Confirm popover with the switch -->
+
+✓ Confirm works as described in [Confirm and Sending](Confirm-and-Sending), with two additions.
+
+**The `Embed notes` switch** sets that post setting.
+
+- It is **already on** when what you are sending gives a note a box, or when the post has embedded notes.
+- You can switch it either way. Nothing turns it off for you.
+- Turning it on says how many notes will be drawn on the image, for example `All 12 notes on this post will be drawn on the image`. That is every note on the post, not only yours.
+- A changed value is listed in the summary as `Embed notes: Off → On`, and counts as one pending change on the floating button until it is sent.
+- In the Embed view, ✓ Confirm opens even with no note changes, so you can change the switch alone.
+
+**`Box added: N notes`** in the summary counts notes that got a box and nothing else, such as the ones **Apply to others** changed. They are listed apart from `Edited` because their text is exactly as it was.
+
+## What Danbooru draws, and what it doesn't
+
+The Embed view shows what Danbooru will draw, so you rarely need to know the rules. For the cases where something you typed by hand doesn't show:
+
+- **Only the first box settings element in a note counts.** A second one does nothing, and the script never writes one.
+- **Danbooru takes five things from it:** background color, corner radius, the first `rotate()`, and where the text sits across and down. Plus the order level.
+- **A see-through background color is drawn as the default color.**
+- **A rotation the script can't read** (written with `calc()`, for example) is left exactly as written. The Rotate row says `Custom rotation — edit it in the text` and is switched off for that note. Corners, Mirror and Shadow do the same for values they can't read.
+
+The script changes only what a control is for. The rest of a note's markup, yours or another editor's, stays as written.

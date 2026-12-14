@@ -6,14 +6,34 @@ Nothing you do in Edit mode reaches Danbooru until you confirm. This page covers
 
 1. Tap the floating button, then **✓ Confirm**. (On a keyboard: `Shift + Enter`.)
 2. The **Confirm popover** opens. Its first line is the **send summary**, for example `New 3 · Edited 2 · Moved 1 · Deleted 4`. Each kind has its own color: **New** green, **Edited** amber, **Moved** blue, and **Deleted** red and bold. Check it: a box you moved by accident or a deletion you didn't intend shows up here before anything is sent.
-3. Set the [translation tags](#translation-tags) if they are shown.
+3. Check the [Embed notes switch](#the-embed-notes-switch) and set the [translation tags](#translation-tags), if they are shown.
 4. Tap **Submit**. **Cancel** sends nothing and leaves you in Edit mode.
 
 The summary counts only what will really be sent. A new box you never committed is not included.
 
+Two more lines can follow the counts (v6.0):
+
+- **`Box added: N notes`** — notes that got a box and nothing else, their text exactly as it was. This is what **Apply to others** in the Embed view does, often to other people's notes, so they are counted apart from `Edited`.
+- **`Embed notes: Off → On`** (or `On → Off`) — the post's embedded-notes setting will change. See below.
+
+**While the popover is open, taps on the image do nothing.** What you send is what the summary shows.
+
 The popover follows Danbooru's theme. On a light theme (Light, Pumpkin Spice, or Auto on a light system) it has a light background, black text and black counts, and the labels use darker shades of the same colors. On a dark theme it is dark with white counts.
 
-With nothing to send, you get `No changes to send` and no popover.
+With nothing to send, you get `No changes to send` and no popover. The exception is the Embed view, where the popover opens anyway so you can change the Embed notes switch; it says `No note changes`.
+
+## The Embed notes switch
+
+Danbooru draws box settings only on a post that has **embedded notes** turned on. The switch sets that.
+
+It is shown when the post already has embedded notes, when your send gives a note a box, when you are in the Embed view, or once you have changed it on this page. A plain Edit-view send on an ordinary post doesn't show it.
+
+- It starts **on** when the post has embedded notes or your send gives a note a box. You can switch it either way, and nothing switches it back for you.
+- Turning it on says how many notes will be drawn on the image: `All 12 notes on this post will be drawn on the image`. That is every note on the post.
+- A value that differs from the post's is a pending change: it counts on the floating button's badge, is kept in the [draft](Drafts-and-Recovery), and is sent with **Submit** after the notes.
+- Cancel keeps the value you set for the next Confirm.
+
+See [Embedded Notes](Embedded-Notes#sending-the-embed-notes-switch).
 
 ## Translation tags
 
@@ -28,7 +48,7 @@ If you added or deleted notes, or changed any text, the popover shows four switc
 
 The switches start from the post's current tags. Only the tags you change are sent, and they are merged with the post's tags the way Danbooru's own edit form does it. A tag another editor changed in the meantime is kept.
 
-Confirm needs at least one note change. To change only the tags of a post, use Danbooru's tag editor.
+Confirm needs at least one note change to show the tags. To change only the tags of a post, use Danbooru's tag editor.
 
 ## While it sends
 
@@ -40,7 +60,7 @@ A `✓ Saved` message appears, the floating button turns **green**, and the page
 
 ## When something fails
 
-An error window lists each change that failed, with Danbooru's own reason where it gave one, for example `Note must be inside the image`. Changes that succeeded are already saved.
+An error window lists each change that failed, with Danbooru's own reason where it gave one, for example `Note must be inside the image`. Changes that succeeded are already saved. If the embedded-notes setting could not be saved, the entry is named `Embed notes flag` (or `Tags and Embed notes flag`), and **Retry** sends it again.
 
 - **Retry** sends what is still pending.
 - **Cancel** closes the window and keeps you in Edit mode. The failed changes are still on their boxes, so you can fix them and Confirm again.

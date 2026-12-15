@@ -8,7 +8,7 @@ This wiki is the user manual. To **install** the script, or to learn the basic l
 |---|---|
 | [The Interface](The-Interface) | The floating button and its gestures, the arc menu, Idle, Edit and Embed, moving the button. |
 | [Working with Notes](Working-with-Notes) | Creating boxes, the note popover, the 5000-character limit, style markup, moving and resizing, box colors. |
-| [Embedded Notes](Embedded-Notes) | The Embed view: covers, box color, corners, rotation, order and presets, text size, mirror and shadow, the Embed notes switch. |
+| [Embedded Notes](Embedded-Notes) | The Embed view: covers, box color, corners, rotation, order and presets, text size, font, mirror and shadow, the Embed notes switch. |
 | [Confirm and Sending](Confirm-and-Sending) | The send summary, the Embed notes switch, translation tags, what happens on success and on failure, Retry, rate limits. |
 | [Drafts and Recovery](Drafts-and-Recovery) | What is saved if the tab is killed, the Restore prompt, when a draft is discarded. |
 | [Desktop and Mobile Tips](Desktop-and-Mobile-Tips) | Keyboard shortcuts, drag-to-create, pinch zoom, working next to Danbooru's own note tool. |

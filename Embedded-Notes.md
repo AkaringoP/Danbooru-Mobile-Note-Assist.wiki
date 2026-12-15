@@ -84,8 +84,8 @@ There is no transparent choice: Danbooru draws a see-through color as its defaul
 
 <!-- SCREENSHOT: 06-corners.png — an oval made with the two sliders -->
 
-1. **Pick what to round** on the small drawing: one corner, the two corners of one side, or all four (the circle in the middle).
-2. **Drag the slider.**
+1. **Pick what to round** on the small drawing. A corner picks that corner alone, a side picks its two corners, and the circle in the middle picks all four. Tapping the corner or side that is already picked picks all four again.
+2. **Drag the slider.** It changes only the corners that are lit; the others keep their own rounding.
 
 The two sliders are linked at first and give a round corner. Tap the **link** button between them to move them separately, for an oval corner. Unlinked, both at the far end make the box an ellipse.
 
@@ -95,7 +95,7 @@ The two sliders are linked at first and give a round corner. Tap the **link** bu
 
 - **Slider:** −180° to 180°. It catches at every 45°.
 - **`−1°` / `+1°` and the angle field:** for an exact angle. Press Enter or leave the field to apply it.
-- **Three flips:** mirror the box's shape left to right, top to bottom, or both. The corners swap sides and the angle turns the other way. The text is **not** mirrored; for that see [Mirror](#mirror).
+- **Three flips:** mirror the box's shape left to right, top to bottom, or both. The corners swap sides and the angle turns the other way. The text is **not** mirrored; for that see [Mirror](#mirror) in the Font row.
 - **0°** takes the rotation out.
 
 **A turned note has to stay inside the image.** Danbooru moves a turned note back in, and marks it out of bounds, when its corners reach past the image's edge. So:
@@ -111,7 +111,8 @@ When notes overlap, this row decides which is on top.
 <!-- SCREENSHOT: 10a-order-before.png and 10b-order-after.png — a text note moved above its cover -->
 
 - It lists the selected note and the notes that overlap it, **top first**.
-- **▲ ▼** move a note up or down.
+- **▲ ▼** move a note up or down, one place at a time.
+- **Drag a row** to move a note several places at once. On a phone, hold the row until it lifts, then move it; a swipe that starts at once still scrolls the list. With a mouse, just drag it. The list scrolls by itself when you reach its top or bottom, and the whole move is one ↶ step.
 - **⚠** marks notes whose order isn't fixed: Danbooru stacks them by where they happen to come in the page. Moving one fixes it.
 - The row is dimmed when nothing overlaps the selected note.
 
@@ -139,7 +140,7 @@ Saved looks are kept in your browser, for all posts.
 
 ### Text
 
-The note's text, as in the Edit view, markup included. Select text and tap **Aa** for bold, color, stroke, font and the rest.
+The note's text, as in the Edit view, markup included. Select text and tap **Aa** for bold, color, stroke and the rest. The style panel has no Size or Font list here; the [Size & align](#size--align) and [Font](#font) rows do that.
 
 The first lines of a styled note are often tags. The field scrolls so the line your text starts on is at the top, and **the tags are dimmed**, so the words of the note stand out. The text itself, the cursor and the selection look as usual.
 
@@ -158,11 +159,26 @@ The first lines of a styled note are often tags. The field scrolls so the line y
 
 Sizes are percentages because Danbooru scales note text with the image: a note looks the same on a phone and on a desktop.
 
-### Mirror
+### Font
+
+<!-- SCREENSHOT: 12-font.png — the Font row with a font lit -->
+
+A strip of the fonts Danbooru serves: **Default** and its twelve note fonts, each button written in its own font.
+
+- **With text selected**, a tap sets the font of the selection. **With nothing selected**, it sets the whole note's font. The row title says which (`selection` or `whole note`).
+- **The font the text has now is lit.** A font Danbooru draws under another name counts as that font, so a note written with `Comic Sans MS` lights **comic**.
+- **Default** takes the font out.
+- **Swipe the strip sideways** to see the rest. It scrolls on its own; the page stays where it is.
+- Each tap is one ↶ step, and the new font shows as soon as Danbooru has drawn it.
+- A font that isn't one of Danbooru's (typed by hand) lights nothing. The row says `custom font — edit in the text` and leaves it alone.
+
+Only Danbooru's own fonts are offered: a note can't load a font from anywhere else.
+
+#### Mirror
 
 <!-- SCREENSHOT: 12-mirror.png -->
 
-Turns the letters over: **Left–right**, **Top–bottom** or **Both**. For text seen in a mirror or through glass. Tap the lit button again to take the mirror out.
+Under the fonts. Turns the letters over: **Left–right**, **Up–down** or **Both**. For text seen in a mirror or through glass. Tap the lit button again to take the mirror out. To flip the box instead, use the flips in [Rotate](#rotate).
 
 ### Shadow
 

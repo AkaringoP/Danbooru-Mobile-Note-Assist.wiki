@@ -1,1 +1,1 @@
-This manual describes **v6.0.2**. If the script behaves differently, check the [CHANGELOG](https://github.com/AkaringoP/Danbooru-Mobile-Note-Assist/blob/main/CHANGELOG.md) for newer changes.
+This manual describes **v6.1.0**. If the script behaves differently, check the [CHANGELOG](https://github.com/AkaringoP/Danbooru-Mobile-Note-Assist/blob/main/CHANGELOG.md) for newer changes.

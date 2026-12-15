@@ -27,7 +27,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `⚠️ Couldn't read the image — use HEX or a swatch` | The image file could not be loaded for the eyedropper. The eyedropper stays off on this page. | Pick a swatch or type the color. |
 | `⚠️ Box too large to turn that far — make it smaller first` | At that angle the note's corners would reach past the image wherever it is put. Danbooru would push it back. | Make the box smaller or choose a smaller angle. |
 | `⚠️ Angle must be from −360 to 360` | The angle field got a number outside that range. | Type one inside it. |
-| `Nothing to flip — it looks the same flipped` | The box has the same shape when mirrored that way. | Nothing. To mirror the letters, use **Text › Mirror**. |
+| `Nothing to flip — it looks the same flipped` | The box has the same shape when mirrored that way. | Nothing. To mirror the letters, use Mirror in **Text › Font**. |
 | `⚠️ Can’t flip this box — its corners or angle are custom` | The corners or the rotation were written by hand in a form the script can't read. | Edit them in the text, or set them again with the Corners and Rotate rows. |
 | `⚠️ Too many layers here — Danbooru has only 6 levels` | The overlapping notes can't be put in that order with Danbooru's six levels. | Move a different note, or reduce the overlap. |
 | `Covers a text note — put the text on top in Order` | The new cover lies over a note with text and would hide it. | Select the text note and move it up in **Box › Order**. |
@@ -92,6 +92,12 @@ The handle has reached the image edge. A box can't leave the image, and pulling 
 
 **Aa is dimmed and the style panel won't open.**
 Either nothing is selected, or your selection cuts through a tag between two pieces of text, or takes only half of a tag pair with text on both sides. (Tags hanging off the ends of a selection are left out for you, so a selection that is a character off is fine.) Tap Aa and a message says which. For a selection that cuts into a tag, hold the dimmed Aa to see which parts are note text, then select only those. See [What you can select](Working-with-Notes#what-you-can-select).
+
+**I picked another font, size or color and the text didn't change.**
+Before v6.1.0 the style panel put a new span around the old one, and the old one inside won. Update the script. In a note styled that way, select the text and choose the value again: v6.1.0 takes the same setting out of the parts inside the selection. **Default** takes it out of all of them.
+
+**I picked `slab sans` (or another two-word font) and it didn't stick, or the tag broke.**
+Fixed in v6.1.0. Older versions wrote these fonts in double quotes inside the `style="…"` attribute, which ended it early. A note saved that way may show something like `<spanslab sans"" …>` in its text: remove it and choose the font again.
 
 **I tapped the image to close a note and my changes stayed. How do I throw them away?**
 Since v6.0.1 a tap on the image closes the note **keeping** what you did, like Commit. Tap the box again and use ↶ to step back. To leave without keeping changes, use **Cancel** or `Esc` instead of tapping the image.

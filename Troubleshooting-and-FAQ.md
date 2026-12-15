@@ -11,6 +11,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `Select the text to style first` | You tapped **Aa** with nothing selected. | Select text in the text field, then tap Aa. |
 | `Select only the note text, not part of a tag` | You pressed **Aa** with a selection that cuts through a tag between two pieces of text, takes half of a tag pair with text on both sides, or covers only tags. (Tags hanging off the ends are left out for you.) | Hold Aa to see which parts are note text and select only those. See [What you can select](Working-with-Notes#what-you-can-select). |
 | `Nothing to undo for this note` | ↶ has no earlier step for this box. | Nothing. |
+| `Loading notes — tap again in a moment` | You tapped the image right after turning on Edit or Embed, before the post's notes were in. No box was made. | Wait until the note boxes appear, then tap again. |
 | `⚠️ Image info unavailable — refresh the page` | The image's size could not be loaded, so a box can't be placed. | Reload the page and enter Edit mode again. |
 | `⚠️ Image not on screen` | The image isn't visible where you tapped. | Scroll the image into view and tap again. |
 | `⚠️ Couldn't load image info — try again` / `⚠️ Couldn't load notes — try again` | Entering Edit mode could not reach Danbooru. | Check your connection, then turn Edit mode off and on again. |

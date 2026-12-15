@@ -11,6 +11,8 @@ Everything on this page happens in the Edit view (✏️). See [The Interface](T
 
 The default box is 10% of the image's shorter side, between 48 and 150 px **on screen**, whatever the zoom level. Zoomed in, it covers less of the image, so to mark something small, such as a single glyph, pinch-zoom in first. 48 px is also the smallest size a resize allows, so a new box never jumps in size the first time you touch a resize handle.
 
+Right after you turn on Edit or Embed, the post's existing notes take a moment to load. Until their boxes appear, a tap on the image makes no box and only shows `Loading notes — tap again in a moment`, so a new box doesn't land on top of a note that is about to show up. If the notes can't be loaded, you can still make boxes.
+
 While a popover is open, tapping empty image space closes it instead of creating another box, and **keeps what you did**, as if you had tapped Commit: the text, moves and resizes. A new box left empty is removed. To throw changes away, use **Cancel** or `Esc` instead. Tap again to create the next one.
 
 ### Taps near a box

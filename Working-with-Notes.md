@@ -36,7 +36,7 @@ With a mouse, a click on empty image space always creates a box as before.
 
 | Control | What it does |
 |---|---|
-| **Text field** | Type or edit the note. |
+| **Text field** | Type or edit the note. Tags are dimmed so the words of the note stand out, and a note opens scrolled to the line its text starts on. With a mouse the cursor is already before its first word; on a phone nothing is focused until you tap the field, so the keyboard stays down. |
 | **👁 Preview** (header) | Shows the note the way Danbooru will render it, markup included. The text goes through Danbooru's own sanitizer, so this is what readers will see. Tap **✎ Edit** to go back. Links in the preview can't be tapped. |
 | **Length** (header, e.g. `54 / 5000`) | The note's length as Danbooru counts it. See [The 5000-character limit](#the-5000-character-limit). |
 | **view help** (header) | Opens Danbooru's help page on notes in a new tab. |
@@ -87,6 +87,12 @@ To continue, do one of these:
 
 Select text in the text field, then tap **Aa**. Each button changes only the selected text and keeps it selected, so you can stack styles by tapping in sequence. A style that is already applied lights up its button; tapping it again removes that one style and leaves the others.
 
+Choosing again changes the style instead of adding another layer:
+
+- **A new font, size or color replaces the one the text has**, also on parts inside the selection that had their own, so the new value shows on all of it. **Default** takes it out of all of them.
+- **A selection that takes in a tag** (`<b>Hello</b>` selected with its tags) counts as styled with it: **B** lights up, and tapping it takes the `<b>` off.
+- **Applying a tag over a wider selection** takes the same tag out from inside first, so there is no `<sub>` inside `<sub>` (drawn smaller twice) and no link inside a link.
+
 | Group | Buttons | Result |
 |---|---|---|
 | **Weight and decoration** | B / I / U / S | `<b>` / `<i>` / `<u>` / `<s>` |
@@ -95,8 +101,8 @@ Select text in the text field, then tap **Aa**. Each button changes only the sel
 | **Link** | a | Asks for a URL. A pasted Danbooru URL becomes a relative link. |
 | **Ruby** | ruby | Asks for a reading and wraps the text as `<ruby>base<rt>reading</rt></ruby>`. |
 | **Color** | Text / Strk / BG | 14 swatches plus a HEX field. Stroke has an Advanced section for thickness (1 to 3 px) and sides. See [Changing a stroke](#changing-a-stroke). |
-| **Size** | dropdown | −2 / −1 / Default / +1 / +2 / +3 (70% / 85% / normal / 125% / 150% / 200%). |
-| **Font** | list | Danbooru's 12 note fonts, each shown in its own typeface, on a phone as well. |
+| **Size** | dropdown | −2 / −1 / Default / +1 / +2 / +3 (70% / 85% / normal / 125% / 150% / 200%). Not shown in the Embed view, which has the [Size & align](Embedded-Notes#size--align) row. |
+| **Font** | list | Danbooru's 12 note fonts, each shown in its own typeface, on a phone as well. Not shown in the Embed view, which has the [Font](Embedded-Notes#font) row. |
 
 The transparent swatch (Strk and BG) clears that property. For Text, black does the same, because black is already the default.
 
@@ -146,6 +152,8 @@ Each selected box has four invisible corner zones with generous touch padding:
 Each corner zone is 32 × 32 px on screen at any zoom. On a very small box (under about 16 px on screen) the top and bottom zones overlap; where they do, the bottom zone wins. Hold the touch-zone button in the popover to see the zones.
 
 The box always stays inside the image. A resize handle stops at the image edge: pulling it further does nothing, and the rest of the box stays where it is.
+
+**With a mouse, keys change a drag.** Hold **Shift** while resizing to keep the box's shape, or **Alt** (**Option** on a Mac) to resize it around its center; hold both for both. Hold **Shift** while moving to keep the box on a straight line across or down. See [Resizing and moving with keys](Desktop-and-Mobile-Tips#resizing-and-moving-with-keys).
 
 A note with a **rotation** in its box settings stops a little earlier: Danbooru pushes a turned note back when its corners reach past the image, so the script doesn't let you put one there. See [Rotate](Embedded-Notes#rotate).
 

@@ -134,7 +134,7 @@ A *look* is a box's color and corners, the text's place in the box, and the note
 | **Copy** | Then tap another note: its look is copied to this one. |
 | **Apply to others** | Gives this box to **every note on the post that has no box yet**. It asks first, with the number of notes. Their text is not touched, and one ↶ takes it all back. |
 
-Saved looks are kept in your browser, for all posts.
+Saved looks are kept in your browser, for all posts. With more than four slots the line scrolls sideways: swipe it, or with a mouse turn the wheel over it or press and drag it. A drag doesn't apply the look it started on, and doesn't ask to delete it.
 
 ## The Text tab
 
@@ -168,7 +168,7 @@ A strip of the fonts Danbooru serves: **Default** and its twelve note fonts, eac
 - **With text selected**, a tap sets the font of the selection. **With nothing selected**, it sets the whole note's font. The row title says which (`selection` or `whole note`).
 - **The font the text has now is lit.** A font Danbooru draws under another name counts as that font, so a note written with `Comic Sans MS` lights **comic**.
 - **Default** takes the font out.
-- **Swipe the strip sideways** to see the rest. It scrolls on its own; the page stays where it is.
+- **Swipe the strip sideways** to see the rest. It scrolls on its own; the page stays where it is. With a mouse, turn the wheel over it, or press and drag it: a drag doesn't pick the font it started on.
 - Each tap is one ↶ step, and the new font shows as soon as Danbooru has drawn it.
 - A font that isn't one of Danbooru's (typed by hand) lights nothing. The row says `custom font — edit in the text` and leaves it alone.
 

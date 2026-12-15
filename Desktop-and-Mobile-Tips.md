@@ -44,7 +44,7 @@ With a mouse, pressing on any box selects and drags it in one motion. On touch a
 
 When a note's text field comes up (a note opened in the Edit view, or **Text › Text** in the Embed view), the cursor is already in the note before its first word, so you can type at once. On a touch screen the field is left unfocused instead, so the keyboard stays down.
 
-In the Embed view, a row in **Box › Order** can be dragged to its place. See [Order](Embedded-Notes#order).
+In the Embed view, a row in **Box › Order** can be dragged to its place (see [Order](Embedded-Notes#order)), and the font strip in **Text › Font** and the line of saved looks in **Box › Presets** scroll with the mouse wheel or a press-and-drag (see [Font](Embedded-Notes#font) and [Presets](Embedded-Notes#presets)).
 
 ## On a phone
 

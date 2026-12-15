@@ -16,6 +16,22 @@ In the text field, `Enter` and `Shift + Enter` add a line break as usual. `Shift
 
 While you are composing text with an input method (Korean, Japanese, Chinese), `Esc` and `Ctrl/Cmd + Enter` are left to the input method and don't close or commit the note.
 
+### Resizing and moving with keys
+
+Hold a key while you drag a box with the mouse:
+
+| Key | While | Effect |
+|---|---|---|
+| `Shift` | Resizing (↖ or ↘ corner) | Keeps the box's shape. The side you pulled further sets the size of both. |
+| `Alt` (`Option` on a Mac) | Resizing | Resizes around the center: the opposite side moves too, so the box grows or shrinks evenly. |
+| `Shift + Alt` | Resizing | Both: keeps the shape, around the center. |
+| `Shift` | Moving | Keeps the box on a straight line, across or down, whichever way you moved further. |
+
+- **Press or let go of a key during the drag** and the box follows at once, without moving the mouse.
+- **At the image edge** a box that keeps its shape stops on both sides together, so its shape still holds. The smallest size (48 px on screen) still applies.
+- **A turned note** (Embed › Rotate) keeps its corners inside the image here too.
+- **On a touch screen** the keys do nothing.
+
 ### Drag-to-create
 
 With a mouse you can **click and drag** on the image to draw a box of any size. A dashed yellow outline previews it. A press that moves less than 5 px counts as a click and drops a default-sized box.
@@ -26,7 +42,9 @@ Touch always uses tap-to-create, because dragging on the image is already used f
 
 With a mouse, pressing on any box selects and drags it in one motion. On touch and pen you select first, then drag. See [Moving and resizing](Working-with-Notes#moving-and-resizing).
 
-In the Embed view, when **Text › Text** comes up (a note opened on it, or the row picked), the cursor is already in the note before its first word, so you can type at once. On a touch screen the field is left unfocused instead, so the keyboard stays down.
+When a note's text field comes up (a note opened in the Edit view, or **Text › Text** in the Embed view), the cursor is already in the note before its first word, so you can type at once. On a touch screen the field is left unfocused instead, so the keyboard stays down.
+
+In the Embed view, a row in **Box › Order** can be dragged to its place. See [Order](Embedded-Notes#order).
 
 ## On a phone
 
@@ -38,6 +56,7 @@ In the Embed view, when **Text › Text** comes up (a note opened on it, or the 
 - **Select, then drag.** A swipe over notes you haven't selected scrolls the page.
 - **Tap another box to move on.** You don't need Commit between boxes. See [Switching to another box](Working-with-Notes#switching-to-another-box).
 - **Tap the image to close a note.** Your changes are kept, as with Commit. Use **Cancel** to throw them away.
+- **The text field dims the tags**, so the words of the note stand out, and opens at the line the text starts on. The keyboard only comes up when you tap the field.
 - **Check with Preview.** 👁 Preview shows the note as Danbooru will render it before you send anything.
 - **Don't fuss over selection handles.** A selection that runs a character into a tag at either end is styled without the tag parts.
 - **Hold a dimmed Aa.** If Aa is dimmed while text is selected, the selection cuts through a tag between two pieces of text. Holding it tints the note's text so you can see where to select. See [What you can select](Working-with-Notes#what-you-can-select).
@@ -53,7 +72,8 @@ In the Embed view, when **Text › Text** comes up (a note opened on it, or the 
 - **Hold a saved look to delete it.** On a desktop, right-click it.
 - **Tap Show original** to read the lettering under a cover without moving it.
 - **The eyedropper picks the spot you tap**, from the image file, not the screen, so it works the same at any zoom and under a cover that already hides the bubble. Zoom in to hit a small spot between the letters. If the popover covers the spot, scroll the page while the eyedropper waits.
-- **The text field dims the tags**, so the words of the note stand out. The keyboard only comes up when you tap the field.
+- **Hold a row in Order to drag it** several places at once. A swipe that starts right away scrolls the list instead.
+- **Swipe the Font strip sideways** to reach the rest of the fonts. The page doesn't move.
 
 ## Next to Danbooru's own note tool
 

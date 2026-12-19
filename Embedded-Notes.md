@@ -41,7 +41,7 @@ A **cover** is a note with a box and no text: a white rectangle that hides the o
 
 - **Tap empty image space** to make one. Its popover opens on the **Box** tab.
 - **Drag its corners** until it hides the lettering, then give it the bubble's [color](#color) and [corners](#corners).
-- **To put the translation on it**, open **Text › Text** and type. The text and its cover are one note.
+- **To put the translation on it**, open **Text › Edit** and type. The text and its cover are one note.
 - **A cover you never touched goes away** when you tap elsewhere. One you moved, resized or styled is kept, as if you had tapped Commit.
 - **Cancel** and **Delete** remove a new cover either way.
 
@@ -55,6 +55,7 @@ The popover is the Edit view's, a little taller, with two tabs. Its size is the 
 - **Every change is one ↶ step.** A slider drag is one step however far it went.
 - **Commit, Cancel, Delete and History** are the same buttons as in the Edit view.
 - **A tap on the image** closes the popover and keeps your changes, as with Commit. **Cancel** or `Esc` throws them away.
+- **The popover turns almost clear while the page scrolls** under a finger, the mouse wheel or the scroll bar outside it, so you can see what it covers. It comes back when the scrolling stops. See [Working with Notes](Working-with-Notes#the-note-popover).
 - **The note's length** (`54 / 5000`) and **view help** are on the bottom line, next to the version.
 
 Side buttons:
@@ -74,11 +75,42 @@ Side buttons:
 
 <!-- SCREENSHOT: 05b-color-eyedropper.png — the Color row after the eyedropper -->
 
-- **Swatches:** white, black, the colors other notes on this post already use, and Danbooru's default (the dashed one, which takes your color out).
+- **Swatches:** white, black, the colors other notes on this post already use, and Danbooru's default (the dashed one, which takes your color out). They are one line, seven to its width. When the post uses more colors, half of the next swatch shows at the right edge: swipe the line for the rest, or with a mouse turn the wheel over it or press and drag it. A drag doesn't pick the color it started on.
 - **HEX field:** six digits, such as `#fff6d8`.
 - **Eyedropper:** tap it, then tap the spot whose color you want: anywhere on the image, such as a bit of the bubble between the letters, or the background next to the note. While it waits, the selected note is hidden so you can see the image under it (`Tap a spot to pick its color — note hidden`); it comes back after the tap. It reads a small circle around the spot, about 3 px on screen, from the image file and takes its middle value, so a thin line or JPEG noise doesn't tint it. One tap picks one color, as one ↶ step. Tap the eyedropper again or press `Esc` to stop without picking. You can scroll and zoom while it waits; zoom in to hit a small spot.
 
 There is no transparent choice: Danbooru draws a see-through color as its default color.
+
+#### Edge
+
+Under the swatches, after the Gradient switch. Softens the box's edge: its color fades out past the outline, so a cover over the picture's own text doesn't end in a hard line.
+
+- **0 to 3 pixels** of the original image, so it looks the same at any size the image is shown. The image shows it while you drag; the note changes when you let go, as one ↶ step.
+- **Inside the box nothing changes**, so what a cover hides stays hidden. Only the outside of the edge fades.
+- The edge **keeps the box's color and corners** when you change them later.
+- **`no box color`**: the edge takes the box's color, so pick one first. The slider is off until then.
+- **`custom edge`**: an edge written by hand in the text. The row leaves it alone.
+
+In the note's text the edge is a second, empty element right after the box settings.
+
+#### Gradient
+
+The square button at the start of the line under the swatches. It gives the box two colors that blend into each other.
+
+<!-- SCREENSHOT: 05c-color-gradient.png — the Color row with a gradient and the direction pad open -->
+
+- **Switch it on:** the box's color fades to a darker one (a lighter one for a dark color), top to bottom. White if the box had no color.
+- **The two colors:** the two squares after the switch are the first and second color. Tap one, then a swatch, the HEX field or the eyedropper changes that one. The picked square has an orange outline.
+- **Direction:** the next button shows the gradient with an arrow. Tap it for a small pad of nine: the eight around the edge send the second color toward that side or corner, the middle one spreads it from the middle out. A tap picks and closes the pad.
+- **⇄** swaps the two colors.
+- Each change is **one ↶ step**, and the image shows it at once.
+- The **first color is the box's own color**, so the note keeps that color where a gradient isn't shown. Presets save and copy the gradient with the rest of the look, and the Rotate flips turn its direction too.
+- **No Edge with a gradient.** Switching it on takes a soft edge out, and the Edge slider comes back when you switch the gradient off.
+- **No default color with a gradient.** The dashed swatch is off; switch the gradient off first.
+- **`custom gradient`**: a gradient written by hand in another form (an angle, more colors). The switch is off for that note and leaves it alone.
+- With the mouse over an embedded note, Danbooru draws a thin border around it. On a box with a gradient that border is hidden under the gradient; the shadow still shows.
+
+In the note's text the gradient is also an empty element right after the box settings, in place of the edge.
 
 ### Corners
 
@@ -120,7 +152,7 @@ Danbooru has six levels for this. A move may also change the level of the notes 
 
 ### Presets
 
-A *look* is a box's color and corners, the text's place in the box, and the note's alignment and font size. It never includes rotation or order.
+A *look* is a box's color (with its gradient) and corners, the text's place in the box, and the note's alignment and font size. It never includes rotation or order.
 
 <!-- SCREENSHOT: 11-presets.png — Recent, the three built-in looks and a saved one -->
 
@@ -138,7 +170,7 @@ Saved looks are kept in your browser, for all posts. With more than four slots t
 
 ## The Text tab
 
-### Text
+### Edit
 
 The note's text, as in the Edit view, markup included. Select text and tap **Aa** for bold, color, stroke and the rest. The style panel has no Size or Font list here; the [Size & align](#size--align) and [Font](#font) rows do that.
 
@@ -152,7 +184,7 @@ The first lines of a styled note are often tags. The field scrolls so the line y
 
 | Control | What it does |
 |---|---|
-| **Font size** (− / field / + and slider) | With text selected, sizes the selection. With nothing selected, sizes the whole note. The slider catches at 100, 150 and 200%. |
+| **Font size** (− / field / + and slider) | With text selected, sizes the selection. With nothing selected, sizes the whole note. The slider catches at 100, 150 and 200%. On a note without text it says `no text` and is off. |
 | **Left / center / right** | Aligns the lines. |
 | **No wrap** (↔) | Keeps the text on one line. |
 | **Position** (3 × 3 pad) | Where the text sits in the box: a corner, a side or the middle. |
@@ -178,13 +210,22 @@ Only Danbooru's own fonts are offered: a note can't load a font from anywhere el
 
 <!-- SCREENSHOT: 12-mirror.png -->
 
-Under the fonts. Turns the letters over: **Left–right**, **Up–down** or **Both**. For text seen in a mirror or through glass. Tap the lit button again to take the mirror out. To flip the box instead, use the flips in [Rotate](#rotate).
+Under the fonts. Turns the letters over: **Left–right**, **Up–down** or **Both** (the three icon buttons; their tooltips say which is which). For text seen in a mirror or through glass. Tap the lit button again to take the mirror out. To flip the box instead, use the flips in [Rotate](#rotate).
+
+#### Soften
+
+Beside the Mirror buttons. Blurs the letters a little, so the translation doesn't look pasted onto a picture whose own lettering is soft. It shows most on a small image displayed large.
+
+- **0 to 2 pixels** of the original image, in quarter steps. The image shows it while you drag; the note changes when you let go, as one ↶ step.
+- It blurs **the text, its stroke and its shadow**, not the box's color.
+- It stays the same on the image when you change the font size.
+- **`custom filter`**: the note is blurred some other way in its text. The slider is off and that blur is kept.
 
 ### Shadow
 
 <!-- SCREENSHOT: 13-shadow.png -->
 
-One shadow for the whole note.
+One shadow for the whole note. On a note without text the row says `no text` and is off.
 
 - **Direction pad:** tap where the shadow falls. The middle is a **glow** all around. Tap the lit cell to remove the shadow.
 - **Distance** and **Blur** sliders.
@@ -217,6 +258,6 @@ The Embed view shows what Danbooru will draw, so you rarely need to know the rul
 - **Only the first box settings element in a note counts.** A second one does nothing, and the script never writes one.
 - **Danbooru takes five things from it:** background color, corner radius, the first `rotate()`, and where the text sits across and down. Plus the order level.
 - **A see-through background color is drawn as the default color.**
-- **A rotation the script can't read** (written with `calc()`, for example) is left exactly as written. The Rotate row says `Custom rotation — edit it in the text` and is switched off for that note. Corners, Mirror and Shadow do the same for values they can't read.
+- **A rotation the script can't read** (written with `calc()`, for example) is left exactly as written. The Rotate row says `Custom rotation — edit it in the text` and is switched off for that note. Corners, Mirror, Soften, Edge, Gradient and Shadow do the same for values they can't read.
 
 The script changes only what a control is for. The rest of a note's markup, yours or another editor's, stays as written.

@@ -41,7 +41,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `⚠️ Stroke would hide it — move it or recolor it` | That shadow would look like part of the stroke. It was not set. | Choose another direction, a longer distance or another color. |
 | `⚠️ The note would pass 5000 characters — not changed` | The change would make the note longer than Danbooru allows. | Shorten the text first. |
 | `⚠️ Too many previews — paused for a minute` | Danbooru asked the script to slow down its preview requests. New text is drawn dimmed until it resumes. | Keep working. Nothing is lost, and sending is not affected. |
-| `Custom corners — edit them in the text` and similar, inside a row | That value was written by hand in a form the row can't show, so the row is switched off for this note and leaves the value alone. | Edit it in **Text › Text**, or leave it. |
+| `Custom corners — edit them in the text` and similar, inside a row | That value was written by hand in a form the row can't show, so the row is switched off for this note and leaves the value alone. | Edit it in **Text › Edit**, or leave it. |
 
 ### While sending
 
@@ -139,8 +139,14 @@ The script is waiting for Danbooru's rendering of it. It turns solid within a se
 **Order is dimmed.**
 No other note overlaps the selected one, so there is nothing to order.
 
+**The Edge slider is gone from Box › Color.**
+The box has a gradient: a soft edge and a gradient don't go together. Switch the gradient off (the square button at the start of that line) and the slider comes back.
+
+**The Gradient switch is off and says `custom gradient`.**
+The note's text has a gradient written by hand in a form the switch can't read, such as an angle or more than two colors. It is left as it is. Change it in **Text › Edit**.
+
 **A row says `Custom … — edit … in the text` and its controls are off.**
-The note has a value written by hand that the row can't read. The script never rewrites what it can't read. Change it in **Text › Text**.
+The note has a value written by hand that the row can't read. The script never rewrites what it can't read. Change it in **Text › Edit**.
 
 **Why does Apply to others change other people's notes?**
 It adds an empty box to every note on the post that has none, so all of them are drawn alike once the post has embedded notes. Their text is not touched. It asks first, one ↶ undoes it, and the Confirm summary shows the count as `Box added` before anything is sent.

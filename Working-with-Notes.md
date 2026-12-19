@@ -52,6 +52,8 @@ With a mouse, a click on empty image space always creates a box as before.
 
 The translation tags are not in this popover. You set them once per ✓ Confirm. See [Confirm and Sending](Confirm-and-Sending).
 
+**While you scroll the page** with a finger outside the popover, the mouse wheel or the scroll bar, the popover and the style panel turn almost clear, so you can see what they cover. They come back as soon as the scrolling stops. A drag that starts on the popover itself, or the page moving because a field got the focus or the keyboard came up, leaves them as they are.
+
 ### Switching to another box
 
 You don't have to tap Commit before moving on. Tapping another box closes the current popover:
@@ -106,7 +108,7 @@ Choosing again changes the style instead of adding another layer:
 | **Size** | dropdown | −2 / −1 / Default / +1 / +2 / +3 (70% / 85% / normal / 125% / 150% / 200%). Not shown in the Embed view, which has the [Size & align](Embedded-Notes#size--align) row. |
 | **Font** | list | Danbooru's 12 note fonts, each shown in its own typeface, on a phone as well. Not shown in the Embed view, which has the [Font](Embedded-Notes#font) row. |
 
-The transparent swatch (Strk and BG) clears that property. For Text, black does the same, because black is already the default.
+The transparent swatch (Strk and BG), left of the HEX field, clears that property. For Text, black does the same, because black is already the default.
 
 Each style change is one step for ↶. Plain typing uses the browser's own undo, so ↶ isn't filled with single keystrokes.
 

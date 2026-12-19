@@ -42,9 +42,9 @@ Touch always uses tap-to-create, because dragging on the image is already used f
 
 With a mouse, pressing on any box selects and drags it in one motion. On touch and pen you select first, then drag. See [Moving and resizing](Working-with-Notes#moving-and-resizing).
 
-When a note's text field comes up (a note opened in the Edit view, or **Text › Text** in the Embed view), the cursor is already in the note before its first word, so you can type at once. On a touch screen the field is left unfocused instead, so the keyboard stays down.
+When a note's text field comes up (a note opened in the Edit view, or **Text › Edit** in the Embed view), the cursor is already in the note before its first word, so you can type at once. On a touch screen the field is left unfocused instead, so the keyboard stays down.
 
-In the Embed view, a row in **Box › Order** can be dragged to its place (see [Order](Embedded-Notes#order)), and the font strip in **Text › Font** and the line of saved looks in **Box › Presets** scroll with the mouse wheel or a press-and-drag (see [Font](Embedded-Notes#font) and [Presets](Embedded-Notes#presets)).
+In the Embed view, a row in **Box › Order** can be dragged to its place (see [Order](Embedded-Notes#order)), and the font strip in **Text › Font**, the color swatches in **Box › Color** and the line of saved looks in **Box › Presets** scroll with the mouse wheel or a press-and-drag (see [Font](Embedded-Notes#font), [Color](Embedded-Notes#color) and [Presets](Embedded-Notes#presets)).
 
 ## On a phone
 
@@ -63,6 +63,7 @@ In the Embed view, a row in **Box › Order** can be dragged to its place (see [
 - **Tap a message to close it.** Messages move to the top of the screen while the note popover is at the bottom, and a tap dismisses one early. See [Messages](The-Interface#messages).
 - **The style panel opens below** the note popover when there is no room beside it, so both stay visible.
 - **Color, link and ruby pickers stay open while you scroll.** Only a plain tap outside closes them.
+- **Scroll outside the popover to see under it.** While the page scrolls under your finger, the note popover and the style panel turn almost clear; they come back when you stop. A drag that starts on the popover, or the page moving because the keyboard came up, leaves them as they are.
 - **Your work survives the tab being closed in the background.** See [Drafts and Recovery](Drafts-and-Recovery).
 
 ### In the Embed view
@@ -73,7 +74,8 @@ In the Embed view, a row in **Box › Order** can be dragged to its place (see [
 - **Tap Show original** to read the lettering under a cover without moving it.
 - **The eyedropper picks the spot you tap**, from the image file, not the screen, so it works the same at any zoom and under a cover that already hides the bubble. Zoom in to hit a small spot between the letters. If the popover covers the spot, scroll the page while the eyedropper waits.
 - **Hold a row in Order to drag it** several places at once. A swipe that starts right away scrolls the list instead.
-- **Swipe the Font strip sideways** to reach the rest of the fonts. The page doesn't move.
+- **Swipe the Font strip sideways** to reach the rest of the fonts. The page doesn't move. The color swatches in **Box › Color** do the same when half a swatch shows at the right edge.
+- **Soften and Edge are in pixels of the original image**, so a value looks the same at any zoom. Zoom in to judge a soft edge against the picture.
 
 ## Next to Danbooru's own note tool
 

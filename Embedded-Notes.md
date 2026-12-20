@@ -81,6 +81,21 @@ Side buttons:
 
 There is no transparent choice: Danbooru draws a see-through color as its default color.
 
+#### Page background (v6.5)
+
+On a picture with a see-through background, the page itself shows behind it, in each viewer's theme: white on a light theme, dark grey on a dark one. A white cover there looks right on one theme and wrong on the others. So **tap the eyedropper on a see-through spot** and the box takes the page's own background instead: `Clear spot — page background, Edge & Gradient off`.
+
+- The box is drawn in **each viewer's theme color**, so the cover matches the page on every theme.
+- The note's text takes **the page's text color** too. Danbooru draws embedded text black on every theme, which can't be read on a dark page. Text you colored yourself with **Aa** keeps your color.
+- The **HEX field reads `page`**, and the chip shows your theme's color.
+- **Edge and Gradient are off** for such a box (Danbooru doesn't allow a theme color in either), and any edge or gradient it had is taken out.
+- On a new cover with no text yet, what you type in **Text › Edit** gets the page's text color.
+- **To leave it**, pick a swatch, type a color or pick the default. The page's text color goes with it. ↶ takes either step back whole.
+- A spot counts as see-through when more than half of the small circle is. The faint fringe around a see-through picture's lines doesn't tint a color you pick.
+- Presets, Recent and Copy carry the page background. **Apply to others** leaves it out, because it would also change their text.
+
+In the note's text the box color is `var(--body-background-color)`, and the text sits inside `<div style="color: var(--text-color)">`.
+
 #### Edge
 
 Under the swatches, after the Gradient switch. Softens the box's edge: its color fades out past the outline, so a cover over the picture's own text doesn't end in a hard line.
@@ -89,6 +104,7 @@ Under the swatches, after the Gradient switch. Softens the box's edge: its color
 - **Inside the box nothing changes**, so what a cover hides stays hidden. Only the outside of the edge fades.
 - The edge **keeps the box's color and corners** when you change them later.
 - **`no box color`**: the edge takes the box's color, so pick one first. The slider is off until then.
+- **`page background`**: a box in the [page background](#page-background-v65) can't have an edge. Pick a color first.
 - **`custom edge`**: an edge written by hand in the text. The row leaves it alone.
 
 In the note's text the edge is a second, empty element right after the box settings.
@@ -107,6 +123,7 @@ The square button at the start of the line under the swatches. It gives the box 
 - The **first color is the box's own color**, so the note keeps that color where a gradient isn't shown. Presets save and copy the gradient with the rest of the look, and the Rotate flips turn its direction too.
 - **No Edge with a gradient.** Switching it on takes a soft edge out, and the Edge slider comes back when you switch the gradient off.
 - **No default color with a gradient.** The dashed swatch is off; switch the gradient off first.
+- **No gradient on the [page background](#page-background-v65).** The switch is off; pick a color first.
 - **`custom gradient`**: a gradient written by hand in another form (an angle, more colors). The switch is off for that note and leaves it alone.
 - With the mouse over an embedded note, Danbooru draws a thin border around it. On a box with a gradient that border is hidden under the gradient; the shadow still shows.
 
@@ -258,6 +275,4 @@ The Embed view shows what Danbooru will draw, so you rarely need to know the rul
 - **Only the first box settings element in a note counts.** A second one does nothing, and the script never writes one.
 - **Danbooru takes five things from it:** background color, corner radius, the first `rotate()`, and where the text sits across and down. Plus the order level.
 - **A see-through background color is drawn as the default color.**
-- **A rotation the script can't read** (written with `calc()`, for example) is left exactly as written. The Rotate row says `Custom rotation — edit it in the text` and is switched off for that note. Corners, Mirror, Soften, Edge, Gradient and Shadow do the same for values they can't read.
-
-The script changes only what a control is for. The rest of a note's markup, yours or another editor's, stays as written.
+- **A rotation the script can't read** (written with `calc()`, for example) is left exactly as written. The Rotate row says `Custom rotation — edit it in th

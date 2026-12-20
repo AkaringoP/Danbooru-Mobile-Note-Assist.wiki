@@ -26,6 +26,8 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `Embed mode on` / `Edit mode on` | You switched view from the arc menu. | Nothing. Your notes and their history are the same in both. |
 | `Tap a spot to pick its color — note hidden` | You pressed the eyedropper. The selected note is hidden while it waits. | Tap the spot whose color you want. A second press or `Esc` stops without picking. |
 | `⚠️ Couldn't read the image — use HEX or a swatch` | The image file could not be loaded for the eyedropper. The eyedropper stays off on this page. | Pick a swatch or type the color. |
+| `Clear spot — page background, Edge & Gradient off` | You picked a see-through spot. The box now takes the page's own background, in each viewer's theme, and its text the page's text color. See [Page background](Embedded-Notes#page-background-v65). | Nothing. To use a color instead, pick a swatch or type one. |
+| `⚠️ Clear spot — take the custom gradient out first` | You picked a see-through spot, but the box has a gradient written by hand that the script can't take out. | Remove the gradient in **Text › Edit**, then pick the spot again. |
 | `⚠️ Box too large to turn that far — make it smaller first` | At that angle the note's corners would reach past the image wherever it is put. Danbooru would push it back. | Make the box smaller or choose a smaller angle. |
 | `⚠️ Angle must be from −360 to 360` | The angle field got a number outside that range. | Type one inside it. |
 | `Nothing to flip — it looks the same flipped` | The box has the same shape when mirrored that way. | Nothing. To mirror the letters, use Mirror in **Text › Font**. |
@@ -141,6 +143,12 @@ No other note overlaps the selected one, so there is nothing to order.
 
 **The Edge slider is gone from Box › Color.**
 The box has a gradient: a soft edge and a gradient don't go together. Switch the gradient off (the square button at the start of that line) and the slider comes back.
+
+**The HEX field says `page`, and Edge and Gradient are off.**
+The box takes the page's own background (you picked a see-through spot with the eyedropper). Danbooru doesn't allow a theme color in an edge or a gradient. Pick a swatch or type a color, and both come back. See [Page background](Embedded-Notes#page-background-v65).
+
+**Before v6.5 the eyedropper said `Couldn't read the image` on a picture with a see-through background.**
+It found no color there. Since v6.5 such a spot gives the box the page's background instead.
 
 **The Gradient switch is off and says `custom gradient`.**
 The note's text has a gradient written by hand in a form the switch can't read, such as an angle or more than two colors. It is left as it is. Change it in **Text › Edit**.

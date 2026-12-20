@@ -20,7 +20,7 @@ Two more lines can follow the counts (v6.0):
 
 The popover follows Danbooru's theme. On a light theme (Light, Pumpkin Spice, or Auto on a light system) it has a light background, black text and black counts, and the labels use darker shades of the same colors. On a dark theme it is dark with white counts.
 
-With nothing to send, you get `No changes to send` and no popover. The exception is the Embed view, where the popover opens anyway so you can change the Embed notes switch; it says `No note changes`.
+With nothing to send, you get `No changes to send` and no popover. The exception is the Embed view, where the popover opens anyway so you can change the Embed notes switch; it says `No note changes`. Then **Submit** is dimmed until you change the switch (v6.6): tapping it says `Nothing to send — switch Embed notes first` and the popover stays open.
 
 ## The Embed notes switch
 

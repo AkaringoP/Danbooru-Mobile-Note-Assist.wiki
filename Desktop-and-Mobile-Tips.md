@@ -9,7 +9,7 @@
 | `Ctrl/Cmd + Enter` | In the note's text field | Commit the note, the same as tapping **Commit**. |
 | `Ctrl/Cmd + Enter` | Confirm popover or error window open | The main action: **Submit** or **Retry**. |
 | `Esc` | Note popover open | Close it, the same as **Cancel**: a brand-new box is removed, other notes go back to their last checkpoint. A click on the image closes it too, but keeps your changes like **Commit**. |
-| `Esc` | Eyedropper waiting for a click | Stop waiting without picking a color. The popover stays open. |
+| `Esc` | Eyedropper waiting for a click | Stop waiting without picking a color. The popover, and the color picker it was pressed in, stay open. |
 | `Esc` | Confirm popover or error window open | **Cancel**. |
 
 In the text field, `Enter` and `Shift + Enter` add a line break as usual. `Shift + N` and `Shift + Enter` do nothing while the Confirm popover or the error window is open, so a submission in progress isn't disturbed.

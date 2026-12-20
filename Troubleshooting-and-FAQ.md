@@ -11,6 +11,8 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | `Select the text to style first` | You tapped **Aa** with nothing selected. | Select text in the text field, then tap Aa. |
 | `Select only the note text, not part of a tag` | You pressed **Aa** with a selection that cuts through a tag between two pieces of text, takes half of a tag pair with text on both sides, or covers only tags. (Tags hanging off the ends are left out for you.) | Hold Aa to see which parts are note text and select only those. See [What you can select](Working-with-Notes#what-you-can-select). |
 | `Nothing to undo for this note` | ↶ has no earlier step for this box. | Nothing. |
+| `Tap a spot to pick its color` | You pressed the eyedropper in the Text, Strk or BG picker (v6.6). | Tap the spot whose color you want; it goes into the HEX field. A second press, `Esc` or closing the picker stops without picking. |
+| `Clear spot — no color there, try another` | The spot you picked for the Text, Strk or BG picker is see-through. Nothing changed. | Tap the eyedropper and pick a spot with color. |
 | `Loading notes — tap again in a moment` | You tapped the image right after turning on Edit or Embed, before the post's notes were in. No box was made. | Wait until the note boxes appear, then tap again. |
 | `⚠️ Image info unavailable — refresh the page` | The image's size could not be loaded, so a box can't be placed. | Reload the page and enter Edit mode again. |
 | `⚠️ Image not on screen` | The image isn't visible where you tapped. | Scroll the image into view and tap again. |
@@ -24,7 +26,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | Message | Meaning | What to do |
 |---|---|---|
 | `Embed mode on` / `Edit mode on` | You switched view from the arc menu. | Nothing. Your notes and their history are the same in both. |
-| `Tap a spot to pick its color — note hidden` | You pressed the eyedropper. The selected note is hidden while it waits. | Tap the spot whose color you want. A second press or `Esc` stops without picking. |
+| `Tap a spot to pick its color — note hidden` | You pressed an eyedropper in the Embed view (Box › Color, or the Text, Strk or BG picker). The selected note is hidden while it waits. | Tap the spot whose color you want. A second press or `Esc` stops without picking. |
 | `⚠️ Couldn't read the image — use HEX or a swatch` | The image file could not be loaded for the eyedropper. The eyedropper stays off on this page. | Pick a swatch or type the color. |
 | `Clear spot — page background, Edge & Gradient off` | You picked a see-through spot. The box now takes the page's own background, in each viewer's theme, and its text the page's text color. See [Page background](Embedded-Notes#page-background-v65). | Nothing. To use a color instead, pick a swatch or type one. |
 | `⚠️ Clear spot — take the custom gradient out first` | You picked a see-through spot, but the box has a gradient written by hand that the script can't take out. | Remove the gradient in **Text › Edit**, then pick the spot again. |
@@ -50,6 +52,7 @@ Messages appear at the bottom of the screen, or at the top while the note popove
 | Message | Meaning | What to do |
 |---|---|---|
 | `No changes to send` | Nothing is pending. A new box counts only after **Commit**. | Commit at least one box, or change an existing note. |
+| `Nothing to send — switch Embed notes first` | You tapped the dimmed **Submit** in a Confirm popover with no note changes (v6.6). It opened only for the Embed notes switch. | Change the switch to send it, or **Cancel**. |
 | `Embed notes flag` in the error window | The notes were saved but the post's embedded-notes setting was not. | **Retry**. |
 | `⚠️ Couldn't load tags — try again` | The post's current tags could not be read, so the Confirm popover did not open. Nothing was sent. | Check your connection and Confirm again. |
 | `HTTP 422 — …` | Danbooru rejected that change. The text is its reason, e.g. `Note must be inside the image` or `Body is too long (maximum is 5000 characters)`. | Fix that note and Confirm again. The other changes in the batch were handled separately. |

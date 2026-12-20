@@ -104,7 +104,7 @@ Choosing again changes the style instead of adding another layer:
 | **Semantic** | tn / code | `<tn>` (translator's note) / `<code>` |
 | **Link** | a | Asks for a URL. A pasted Danbooru URL becomes a relative link. |
 | **Ruby** | ruby | Asks for a reading and wraps the text as `<ruby>base<rt>reading</rt></ruby>`. |
-| **Color** | Text / Strk / BG | 14 swatches plus a HEX field. Stroke has an Advanced section for thickness (1 to 3 px) and sides. See [Changing a stroke](#changing-a-stroke). |
+| **Color** | Text / Strk / BG | 14 swatches, an eyedropper and a HEX field. Stroke has an Advanced section for thickness (1 to 3 px) and sides. See [Changing a stroke](#changing-a-stroke) and [Picking a color from the image](#picking-a-color-from-the-image-v66). |
 | **Size** | dropdown | −2 / −1 / Default / +1 / +2 / +3 (70% / 85% / normal / 125% / 150% / 200%). Not shown in the Embed view, which has the [Size & align](Embedded-Notes#size--align) row. |
 | **Font** | list | Danbooru's 12 note fonts, each shown in its own typeface, on a phone as well. Not shown in the Embed view, which has the [Font](Embedded-Notes#font) row. |
 
@@ -113,6 +113,18 @@ The transparent swatch (Strk and BG), left of the HEX field, clears that propert
 Each style change is one step for ↶. Plain typing uses the browser's own undo, so ↶ isn't filled with single keystrokes.
 
 The style panel opens where there is room: to the right of the note popover, else to its left, else below it. It keeps its side while you pan or zoom.
+
+### Picking a color from the image (v6.6)
+
+The Text, Strk and BG pickers have an eyedropper button left of the HEX field.
+
+1. Tap the eyedropper. It turns orange and a message says `Tap a spot to pick its color`. In the Embed view the note is hidden meanwhile so you can see the image under it (`… — note hidden`); it comes back after the tap.
+2. Tap the spot whose color you want, for example the color of the original lettering. The color goes into the HEX field and the picker stays open.
+3. Check it, change it if you like, and tap ✔. For **Strk**, closing the picker also applies it.
+
+The eyedropper reads the image file, not the screen, so it works at any zoom. A see-through spot has no color: `Clear spot — no color there, try another`. Tap the eyedropper again, press `Esc` or close the picker to stop without picking. If the image can't be read, the button is dimmed; use a swatch or type the color.
+
+This is the same eyedropper as **Box › Color** in the Embed view, but there one tap writes the box color at once; here the color waits in the HEX field until you apply it.
 
 ### Changing a stroke
 

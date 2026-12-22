@@ -112,6 +112,8 @@ The transparent swatch (Strk and BG), left of the HEX field, clears that propert
 
 Each style change is one step for ↶. Plain typing uses the browser's own undo, so ↶ isn't filled with single keystrokes.
 
+On a desktop, B, I, U, S, sub and sup have keys that work in the text field without opening the panel: `Ctrl/Cmd + B`, `I`, `U`, `Ctrl/Cmd + Shift + X`, `Ctrl/Cmd + ,` and `Ctrl/Cmd + .`. See [Keyboard shortcuts](Desktop-and-Mobile-Tips#keyboard-shortcuts).
+
 The style panel opens where there is room: to the right of the note popover, else to its left, else below it. It keeps its side while you pan or zoom.
 
 ### Picking a color from the image (v6.6)

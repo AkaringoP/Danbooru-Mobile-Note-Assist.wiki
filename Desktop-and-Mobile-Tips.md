@@ -8,13 +8,19 @@
 | `Shift + Enter` | Edit mode on, no popover open, no text field focused | Run ✓ Confirm without opening the arc menu. |
 | `Ctrl/Cmd + Enter` | In the note's text field | Commit the note, the same as tapping **Commit**. |
 | `Ctrl/Cmd + Enter` | Confirm popover or error window open | The main action: **Submit** or **Retry**. |
+| `Ctrl/Cmd + Z` | Note popover open | ↶: undo the note's last step (a move, a resize, a style). Right after you type in the text field, it undoes the typing instead, as the browser does; after a click elsewhere it is ↶ again. |
+| `Ctrl/Cmd + B` / `I` / `U` | In the note's text field, text selected | Bold, italic or underline the selection, the same as tapping **B**, **I** or **U** in the style panel. The same key again takes the style off. |
+| `Ctrl/Cmd + Shift + X` | In the note's text field, text selected | Strike the selection through (**S**). |
+| `Ctrl/Cmd + ,` / `Ctrl/Cmd + .` | In the note's text field, text selected | Subscript or superscript the selection (**sub** / **sup**). |
 | `Esc` | Note popover open | Close it, the same as **Cancel**: a brand-new box is removed, other notes go back to their last checkpoint. A click on the image closes it too, but keeps your changes like **Commit**. |
 | `Esc` | Eyedropper waiting for a click | Stop waiting without picking a color. The popover, and the color picker it was pressed in, stay open. |
 | `Esc` | Confirm popover or error window open | **Cancel**. |
 
 In the text field, `Enter` and `Shift + Enter` add a line break as usual. `Shift + N` and `Shift + Enter` do nothing while the Confirm popover or the error window is open, so a submission in progress isn't disturbed.
 
-While you are composing text with an input method (Korean, Japanese, Chinese), `Esc` and `Ctrl/Cmd + Enter` are left to the input method and don't close or commit the note.
+The style keys work in both views, with the style panel open or shut, and each is one step for ↶ (`Ctrl/Cmd + Z` right after one undoes it). With nothing selected, or a selection that cuts into a tag, a message says what to select, as **Aa** does. While the note's text field has the focus these keys do nothing else, so `Ctrl + U` no longer opens the page source there. The style panel's buttons show their keys when you hover over them.
+
+While you are composing text with an input method (Korean, Japanese, Chinese), `Esc`, `Ctrl/Cmd + Enter` and the style keys are left to the input method and don't close, commit or style the note.
 
 ### Resizing and moving with keys
 
